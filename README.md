@@ -1,10 +1,10 @@
 # 🚀 21306.top
 
-> ZMH 的个人项目展示站 · 开源工具 · 学生报纸
+> TechBeet（ZMH）的开源项目枢纽 · 硬核桌面工具 · 学生报纸 · 在线实验
 
-[![项目状态](https://img.shields.io/badge/项目状态-活跃中-success?style=flat-square&logo=github)](https://github.com/Zmh20121211/21306.top)
-[![许可证](https://img.shields.io/badge/许可证-GPL--3.0-blue?style=flat-square&logo=gnu)](LICENSE)
-[![最后更新](https://img.shields.io/badge/最后更新-2026年10月11日-brightgreen?style=flat-square&logo=calendar)](README.md)
+[![项目状态](https://img.shields.io/badge/项目状态-活跃中-success?style=flat-square&logo=github)](https://github.com/TechBeet/21306.top)
+[![许可证](https://img.shields.io/badge/许可证-AGPL--3.0-blue?style=flat-square&logo=gnu)](LICENSE)
+[![最后更新](https://img.shields.io/badge/最后更新-2026年11月30日-brightgreen?style=flat-square&logo=calendar)](README.md)
 
 [English](README_EN.md) | [中文](README.md)
 
@@ -12,31 +12,36 @@
 
 ## 📖 项目简介
 
-**21306.top** 是 ZMH 的个人项目展示与开源工具网站，同时承载「语文 6 班 5 组」学生报纸的发布平台。主要内容包括：
+**21306.top** 是 TechBeet（ZMH）的个人项目展示与开源工具站点，承载「语文 6 班 5 组」学生报纸的发布平台，以及若干在线可视化实验。
 
-- **开源项目展示** — ClassIn-DL、LlamaUI、Blender 插件汉化合集等独立项目
-- **实用在线工具** — 模拟时钟、WebGL 性能测试、Arduino 资源分发
-- **学生报纸平台** — 「语文 5 组的神秘报纸」& 「凌云逐风」，支持横版 A4 排版、打印导出、多版本索引
+站点采用纯前端技术栈构建，**零后端依赖**，可直接部署到任意静态托管平台，当前托管于自有 Web 服务器。
 
-项目采用纯前端技术栈构建，无需后端服务，可直接部署到任意静态托管平台（如 GitHub Pages）。
+主要内容包括：
+
+- **开源项目导航** — ClassIn-DL、FlowLens、LlamaUI、Blender 插件汉化、PCL-OpenCN
+- **在线工具与实验** — 模拟时钟、毒蘑菇 WebGL 性能测试
+- **三维考古重建** — 五艘中国古代船型的参数化建模与结构拆解
+- **学生报纸平台** — 版本索引、图片稿与 PDF 导出
 
 ---
 
 ## ✨ 功能模块
 
-| 模块 | 说明 |
-|------|------|
-| 🏠 **主页** | 项目展示与工具导航入口，支持亮/暗主题切换 |
-| 📹 **ClassIn-DL** | ClassIn 课程视频多线程下载器（C# · Avalonia） |
-| 🦙 **LlamaUI** | LLM 本地部署桌面控制台（Rust · Tauri 2） |
-| 🎨 **Blender 汉化** | Blender 插件简体中文汉化合集（7 款插件） |
-| ⏱️ **模拟时钟** | 全屏模拟时钟，支持多端自适应与全屏显示 |
-| ⚡ **毒蘑菇性能测试** | WebGL Mandelbulb 渲染，测试设备 GPU 性能 |
-| 🔌 **Arduino 资源** | NullLab AVR 开发板包分发与 Arduino 数据文件 |
-| 📰 **语文 5 组的神秘报纸** | 学生报纸索引页，三版本导航 |
-| 📄 **校园日报（第一版）** | 体育健康特刊，横版 A4 布局 |
-| 📄 **凌云逐风（第二版）** | 双页横版 A4，含图文混排与组员通讯 |
-| 🚧 **404 页面** | 自定义 404 错误页面 |
+| 模块 | 路径 | 说明 |
+|------|------|------|
+| 🏠 **主页** | `/` | 项目展示与工具导航，科幻终端风格，支持亮/暗主题切换 |
+| 📹 **ClassIn-DL** | GitHub | 课程视频解析下载器（Rust · Iced，v1.0.2） |
+| 🔍 **FlowLens** | GitHub | Windows 无代理 HTTP/HTTPS 抓包与调试工具（Rust） |
+| 🦙 **LlamaUI** | GitHub | LLM 本地部署桌面控制台（Rust · Tauri 2，已归档） |
+| 🎨 **Blender 汉化** | GitHub | 7 款 Blender 插件简体中文汉化合集（Python） |
+| 🧱 **PCL-OpenCN** | GitHub | Minecraft 启动器社区分支（VB.NET，v2.99.0.1） |
+| ⏱️ **模拟时钟** | `/clock/` | 全屏模拟时钟，多端自适应与全屏显示 |
+| ⚡ **毒蘑菇性能测试** | `/vsbm/` | WebGL Mandelbulb 光线步进渲染，压测 GPU 性能 |
+| ⛵ **中国古代船型船队** | `/ship/` | 五艘船型三维重建，可拆解查看构件与实测/推演标注 |
+| 📰 **语文 5 组的神秘报纸** | `/np/` | 报纸版本索引，含 v1 / v2 / 张坤洋组三个入口 |
+| 💖 **赞助支持** | `/Sponsor/` | 15 种加密货币的收款地址（一键复制） |
+| 🚧 **404 页面** | `/404.html` | 自定义终端风格错误页 |
+| 🚧 **福建线去程** | `/train/` | 私人页面（不进入任何索引，仅限直接输入网址访问） |
 
 ---
 
@@ -44,32 +49,52 @@
 
 ```
 21306.top/
-├── index.html          # 主页面（项目展示 + 工具入口）
-├── 404.html            # 404 错误页面
-├── clock/              # 模拟时钟模块
+├── index.html                  # 主页面（项目展示 + 工具入口 + 主题切换）
+├── 404.html                    # 404 错误页面
+├── favicon.ico                 # 站点图标
+├── CNAME                       # 自定义域名配置（21306.top）
+├── LICENSE                     # AGPL-3.0 许可证全文
+├── README.md                   # 项目说明（中文）
+├── README_EN.md                # 项目说明（英文）
+│
+├── clock/                      # 模拟时钟
+│   ├── index.html
+│   └── favicon.ico
+├── vsbm/                       # 毒蘑菇性能测试（WebGL Mandelbulb）
 │   └── index.html
-├── vsbm/               # 毒蘑菇性能测试（WebGL Mandelbulb）
+├── ship/                       # 古代船型三维重建（Three.js）
 │   └── index.html
-├── arduino/            # Arduino 开发板包资源
-│   ├── 7c020fa3-...zip        # NullLab AVR 开发板包
-│   └── 963a656d-...json       # Arduino 包管理器 manifest
-├── np/                 # 学生报纸模块
-│   ├── index.html       # 报纸索引页（版本导航）
+├── Sponsor/                    # 赞助支持页
+│   └── index.html
+├── np/                         # 学生报纸
+│   ├── index.html              # 版本索引页
 │   ├── v1/
-│   │   └── index.html   # 第一版：校园日报 · 体育健康特刊
-│   └── v2/
-│       ├── index.html   # 第二版：凌云逐风（双页横版 A4）
-│       ├── 这是一张图.jpg
-│       └── 这又是一张图.jpg
-├── favicon.ico         # 站点图标
-├── CNAME               # 自定义域名配置（21306.top）
-├── gen_timeline.py     # 时间线生成脚本
-├── reindex.py          # 版本号重排脚本
-├── rewrite_manifest.py # Manifest 重写脚本
-├── export_index.py     # 报纸版本导出脚本（Git 历史抓取）
-├── README.md           # 项目说明（中文）
-└── README_EN.md        # 项目说明（英文）
+│   │   └── index.html          # 第一版：校园日报 · 体育健康特刊
+│   ├── v2/
+│   │   ├── index.html          # 第二版：凌云逐风（双页横版 A4）
+│   │   ├── 这是一张图.jpg       # 体育模拟考试现场
+│   │   └── 这又是一张图.jpg     # 体测备战现场
+│   ├── 张坤洋组/
+│   │   ├── index.html
+│   │   ├── 0001.png … 0012.jpeg（含 0002-修改中.png / 0007-修改中.png / 0009-导出.png）
+│   │   ├── 标题.png
+│   │   ├── 配图.png
+│   │   └── 红黄色报纸风复古城市快报海报（竖版）.pdf
+│   └── old/                    # 历史版本快照（44 份）
+│       └── v0001-20261007132222.html … v0044-20261011171803.html
+│
+├── train/                      # 私人页面（不进入索引，仅限直接访问）
+│   └── index.html
+├── _docs/                      # 技术文档（不参与索引）
+│   ├── README.md               # 文档索引
+│   └── 全部船体规划.md         # 五艘船的建模数据与确定性边界
 ```
+
+### 命名约定
+
+- 资源目录与文件名保留原有的中文命名（如 `np/张坤洋组/`、`np/v2/这是一张图.jpg`），不做英文改写，历史快照中的相对与绝对引用全部原样有效。
+- 内部技术文档统一放入 `_docs/`。
+- `np/old/` 保留 44 份历史版本快照，供查阅与对比。
 
 ---
 
@@ -77,36 +102,33 @@
 
 | 类型 | 技术 |
 |------|------|
-| **前端** | HTML5 · CSS3 · Vanilla JavaScript |
-| **图形渲染** | WebGL 1.0（毒蘑菇 Mandelbulb 渲染） |
-| **字体** | Google Fonts（Ma Shan Zheng、Noto Serif SC） |
-| **桌面应用** | C# · Avalonia（ClassIn-DL）；Rust · Tauri 2（LlamaUI） |
-| **汉化** | Python（Blender 插件汉化） |
-| **托管** | GitHub Pages（`https://21306.top`） |
+| **前端** | HTML5 · CSS3 · Vanilla JavaScript（无框架） |
+| **三维渲染** | Three.js 0.160.0 · WebGL |
+| **性能测试** | WebGL 1.0 Mandelbulb 光线步进 |
+| **字体** | Google Fonts（Fira Code、Ma Shan Zheng、Noto Serif SC） |
+| **桌面应用** | Rust · Iced（ClassIn-DL）；Rust · Tauri 2（LlamaUI）；VB.NET（PCL-OpenCN） |
+| **汉化工具** | Python（Blender 插件汉化） |
+| **托管** | 静态站点托管（自有 Web 服务器） |
 
 ---
 
-## 📰 学生报纸开发
+## 📰 学生报纸
 
 ### 设计理念
-- 横版 A4（297mm × 210mm）真实纸媒比例，CSS zoom 自适应屏幕宽度
+
+- 横版 A4（297mm × 210mm）真实纸媒比例，CSS 自适应屏幕宽度
 - 经典报刊排版：报头双线、两栏正文、楷体署名、宋体正文
 - 原生打印支持（`@media print` + `@page size: A4 landscape`）
-- 字体通过 Google Fonts 加载，按需分片，首屏极快
+- 字体按需分片加载，首屏极快
 
-### 版本历史
+### 版本索引
 
-| 版本 | 名称 | 日期 | 说明 |
+| 入口 | 名称 | 日期 | 说明 |
 |------|------|------|------|
-| v1 | 校园日报 · 体育健康特刊 | 2026-10-08 | 总第 001 期，四篇文章，左栏双篇 / 右栏双篇 |
-| v2 | 凌云逐风 | 2026-10-09 | 双页横版，含配图、组员通讯、记者署名，排版全面升级 |
-| v3 | （规划中） | — | 第三版尚未完成 |
-
-### 生成工具
-- **export_index.py** — 从 Git 历史抓取所有版本 index.html，导出为时间戳命名文件
-- **reindex.py** — 自动按时间顺序重命名版本号（v0002→v0001 等）
-- **rewrite_manifest.py** — 重写 `_MANIFEST.txt`，关联版本、时间戳与 Git commit
-- **gen_timeline.py** — 时间线生成脚本（当前待完善）
+| v1 | 校园日报 · 体育健康特刊 | 2026-10-08 | 总第 001 期，四篇文章 |
+| v2 | 凌云逐风 | 2026-10-09 | 双页横版，含配图与组员通讯 |
+| 张坤洋组 | 城市快报海报 | — | 12 张分镜图 + 竖版海报 PDF |
+| old | 历史快照 | 2026-10-07 至 2026-10-11 | 44 份版本快照 |
 
 ---
 
@@ -116,7 +138,7 @@
 
 ```bash
 # 克隆仓库
-git clone https://github.com/Zmh20121211/21306.top.git
+git clone https://github.com/TechBeet/21306.top.git
 cd 21306.top
 
 # 使用任意静态服务器预览
@@ -125,11 +147,9 @@ python -m http.server 8080
 npx serve .
 ```
 
-### 部署到 GitHub Pages
+### 部署
 
-1. 在仓库 Settings → Pages 中启用 GitHub Pages
-2. 选择部署分支（`main`）和根目录
-3. 访问 `https://21306.top` 或 `https://Zmh20121211.github.io/21306.top`
+纯静态站点，上传全部文件到 Web 根目录即可。若更换域名，需同步修改各页面中的 canonical / Open Graph 地址。
 
 ---
 
@@ -145,18 +165,30 @@ npx serve .
 
 ---
 
-## 📄 许可证
+## 📄 许可证与版本
 
-本项目基于 **GPL-3.0** 许可证分发。详见 [LICENSE](LICENSE) 文件。
+```
+Copyright (C) 2026 TechBeet (ZMH)
+```
+
+本项目基于 **AGPL-3.0**（GNU Affero General Public License v3）分发，许可证全文见 [LICENSE](LICENSE)（SPDX 标识：`AGPL-3.0-only`）。
+
+第三方资源遵循其原始许可：
+
+| 资源 | 许可 |
+|------|------|
+| Three.js | MIT |
+| Google Fonts（Fira Code、Ma Shan Zheng、Noto Serif SC） | SIL Open Font License 1.1 |
+| `np/` 下学生报纸图文 | 版权归原作者所有，未经许可请勿转载 |
 
 ---
 
-## ⭐ Star 历史
+## 🔗 相关链接
 
-[![Star History Chart](https://api.star-history.com/svg?repos=Zmh20121211/21306.top&type=Date)](https://star-history.com/#Zmh20121211/21306.top&Date)
-
----
+- GitHub 主页：[github.com/TechBeet](https://github.com/TechBeet)
+- 本仓库：[github.com/TechBeet/21306.top](https://github.com/TechBeet/21306.top)
+- 站点地址：[https://21306.top](https://21306.top)
 
 <div align="right">
-  <strong>最后更新:</strong> 2026年10月11日
+  <strong>最后更新：</strong> 2026年11月30日
 </div>
