@@ -54,6 +54,8 @@ Built entirely with frontend technologies, requiring no backend, deployable to a
 ├── LICENSE                     # AGPL-3.0 full text
 ├── README.md                   # Project documentation (Chinese)
 ├── README_EN.md                # Project documentation (English)
+├── robots.txt                  # Crawl rules (fully open, only /train/ disallowed; declares Sitemap)
+├── sitemap.xml                 # Sitemap (9 pages + image index)
 │
 ├── clock/                      # Analog clock module
 │   └── index.html
@@ -112,6 +114,20 @@ Built entirely with frontend technologies, requiring no backend, deployable to a
 | v2 | Lingyun Zhufeng | 2026-10-09 | Dual-page A4 with inline images, dispatch section, reporter credits, full layout upgrade |
 | Zhang Kangyou group | City Report Poster | — | 12 comic panels + vertical poster PDF |
 | old | Historical snapshots | 2026-10-07 to 2026-10-11 | 44 version snapshots |
+
+---
+
+## 🔍 Crawling, Indexing & SEO
+
+Search-engines and AI crawlers: fully open strategy:
+
+| Item | Configuration |
+|------|---------------|
+| `robots.txt` | Single `User-agent: *` group: `Allow: /`, only `Disallow: /train/`; no Crawl-delay; Sitemap declared at the end |
+| `sitemap.xml` | Lists 9 pages (home, ship, np, np/v1, np/v2, np/张坤洋组, clock, vsbm, Sponsor) plus image sitemap entries for `np/v2` and `np/张坤洋组`; Chinese paths are percent-encoded per RFC 3986 |
+| Page-level | Each page declares `<link rel="canonical">` and `<meta name="robots" content="index, follow, max-image-preview:large">`; `404.html` is `noindex, follow` |
+| Private page | `/train/` is kept out of every index: `Disallow: /train/` in `robots.txt`, page has `noindex, nofollow, noarchive, nosnippet, noimageindex`, absent from `sitemap.xml`, no homepage entry — reachable only by typing the URL |
+| Consistency | Both bound domains (`21306.top`, `www.21306.top`) share the same source station; canonical unified to `https://21306.top/`, avoiding duplicate content |
 
 ---
 

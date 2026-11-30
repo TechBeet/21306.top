@@ -56,6 +56,8 @@
 ├── LICENSE                     # AGPL-3.0 许可证全文
 ├── README.md                   # 项目说明（中文）
 ├── README_EN.md                # 项目说明（英文）
+├── robots.txt                  # 抓取规则（全站开放，仅 /train/ 被禁止；声明 Sitemap）
+├── sitemap.xml                 # 站点地图（9 个页面 + 图片索引）
 │
 ├── clock/                      # 模拟时钟
 │   ├── index.html
@@ -129,6 +131,20 @@
 | v2 | 凌云逐风 | 2026-10-09 | 双页横版，含配图与组员通讯 |
 | 张坤洋组 | 城市快报海报 | — | 12 张分镜图 + 竖版海报 PDF |
 | old | 历史快照 | 2026-10-07 至 2026-10-11 | 44 份版本快照 |
+
+---
+
+## 🔍 抓取、索引与 SEO
+
+面向搜索引擎与 AI 抓取，采用**全站开放**策略：
+
+| 项目 | 配置 |
+|------|------|
+| `robots.txt` | 单一 `User-agent: *` 组：`Allow: /`，仅 `Disallow: /train/`；不设 Crawl-delay；声明 Sitemap |
+| `sitemap.xml` | 收录 9 个页面（首页、ship、np、np/v1、np/v2、np/张坤洋组、clock、vsbm、Sponsor）+ `np/v2`、`np/张坤洋组` 的图片索引（image sitemap），中文路径按 RFC 3986 百分号编码 |
+| 页面级 | 每个页面均声明 `<link rel="canonical">` 与 `<meta name="robots" content="index, follow, max-image-preview:large">`；`404.html` 为 `noindex, follow` |
+| 私人页面 | `/train/` 不进入任何索引：`robots.txt` 中 `Disallow: /train/`，页面自带 `noindex, nofollow, noarchive, nosnippet, noimageindex`，未列入 `sitemap.xml`，首页也不提供入口，仅能通过直接输入网址访问 |
+| 一致性 | 两个绑定域名（`21306.top`、`www.21306.top`）共用同一源站，canonical 统一指向 `https://21306.top/`，避免重复内容 |
 
 ---
 
