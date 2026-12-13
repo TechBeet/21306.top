@@ -27,12 +27,16 @@
 </script>
     <meta name="description" content="TechBeet (ZMH) 的开源项目主理人主页，涵盖 ClassIn 高速下载器、LlamaUI LLM 控制台、FlowLens 原生抓包工具、Blender 汉化插件等硬核项目。">
     <meta name="theme-color" content="#050505">
-    <!-- 主题初始化脚本：在页面渲染前执行，防止闪烁 -->
+    <!-- 主题 / 语言初始化脚本：在页面渲染前执行，防止闪烁 -->
     <script>
         (function() {
             var savedTheme = localStorage.getItem('theme');
             var theme = savedTheme ? savedTheme : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
             document.documentElement.setAttribute('data-theme', theme);
+            var savedLang = localStorage.getItem('lang');
+            if (savedLang === 'zh' || savedLang === 'en') {
+                document.documentElement.lang = savedLang === 'zh' ? 'zh-CN' : 'en';
+            }
         })();
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet">
@@ -74,7 +78,9 @@
         }
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        
+
+        html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--neon-pink) var(--bg); }
+
         body {
             background-color: var(--bg);
             background-image: 
@@ -93,6 +99,12 @@
         ::-webkit-scrollbar-thumb { background: var(--neon-pink); border-radius: 0; }
         
         .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* 键盘焦点可见 */
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--neon-cyan);
+            outline-offset: 2px;
+        }
         
         /* ── Navbar ── */
         .navbar {
@@ -103,26 +115,38 @@
             transition: background-color 0.3s, border-color 0.3s;
         }
         .navbar .container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
-        .nav-logo { font-size: 20px; font-weight: 700; color: var(--text); text-shadow: 0 0 10px var(--neon-cyan); letter-spacing: -0.5px; }
+        .nav-logo { font-size: 20px; font-weight: 700; color: var(--text); text-shadow: 0 0 10px var(--neon-cyan); letter-spacing: -0.5px; text-decoration: none; }
         .nav-logo span { color: var(--neon-pink); }
         .nav-right { display: flex; align-items: center; gap: 20px; }
         .nav-links { display: flex; gap: 20px; list-style: none; }
         .nav-links a { color: var(--text); text-decoration: none; transition: all 0.3s; font-size: 14px; }
-        .nav-links a:hover { color: var(--neon-pink); text-shadow: 0 0 8px var(--neon-pink); }
+        .nav-links a:hover, .nav-links a.current { color: var(--neon-pink); text-shadow: 0 0 8px var(--neon-pink); }
 
-        /* 主题切换按钮 */
-        .theme-btn {
+        /* 主题切换 / 语言切换按钮 */
+        .theme-btn, .lang-btn {
             background: transparent; border: 1px solid var(--border);
             color: var(--text); padding: 4px 10px; border-radius: 4px;
             font-family: inherit; cursor: pointer; transition: all 0.2s;
-            display: flex; align-items: center; gap: 6px; font-size: 13px;
+            display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px;
         }
-        .theme-btn:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); box-shadow: 0 0 10px var(--shadow-glow); }
+        .theme-btn:hover, .lang-btn:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); box-shadow: 0 0 10px var(--shadow-glow); }
         .theme-btn svg { width: 14px; height: 14px; }
+        .lang-btn { min-width: 38px; letter-spacing: 0.5px; }
         [data-theme="dark"] .sun-icon { display: block; }
         [data-theme="dark"] .moon-icon { display: none; }
         [data-theme="light"] .sun-icon { display: none; }
         [data-theme="light"] .moon-icon { display: block; }
+
+        /* 汉堡菜单按钮（移动端） */
+        .menu-btn {
+            display: none; flex-direction: column; justify-content: center; gap: 4px;
+            width: 36px; height: 32px; padding: 0 8px; background: transparent;
+            border: 1px solid var(--border); border-radius: 4px; cursor: pointer;
+        }
+        .menu-btn span { display: block; height: 2px; background: var(--text); transition: transform 0.2s, opacity 0.2s; }
+        .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+        .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+        .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
         /* ── Hero ── */
         .hero { padding: 160px 0 80px; text-align: center; }
@@ -150,6 +174,7 @@
 
         /* ── Sections ── */
         .section { padding: 80px 0; }
+        section[id] { scroll-margin-top: 80px; }
         .section-label { color: var(--neon-pink); font-size: 14px; letter-spacing: 2px; margin-bottom: 10px; }
         .section-title { font-size: 32px; color: var(--text); margin-bottom: 16px; }
         .section-desc { color: var(--text-dim); margin-bottom: 40px; max-width: 600px; }
@@ -161,12 +186,6 @@
             padding: 30px; position: relative; transition: all 0.3s;
             clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
             display: flex; flex-direction: column;
-        }
-        .card:hover { 
-            border-color: var(--neon-cyan); 
-            box-shadow: 0 0 20px var(--shadow-glow); 
-            transform: translateY(-5px); 
-            background: var(--card-hover-bg); 
         }
         .card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--neon-pink); }
         
@@ -195,38 +214,117 @@
         /* ── Tools ── */
         .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
         .tool { display: flex; align-items: center; gap: 16px; padding: 20px; border: 1px solid var(--border); text-decoration: none; color: var(--text); transition: all 0.3s; background: var(--card-bg); }
-        .tool:hover { border-color: var(--neon-pink); box-shadow: 0 0 15px var(--shadow-glow); transform: translateY(-2px); }
         .tool-icon { font-size: 28px; }
         .tool-name { font-weight: 600; color: var(--text); }
         .tool-desc { font-size: 13px; color: var(--text-dim); }
 
-        /* ── Footer ── */
-        footer { text-align: center; padding: 40px 0; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 14px; margin-top: 40px; transition: border-color 0.3s; }
-        footer a { color: var(--neon-cyan); text-decoration: none; }
-        footer a:hover { text-decoration: underline; color: var(--neon-pink); }
+        /* 仅在有精确指针（鼠标）的设备上启用位移悬停 */
+        @media (hover: hover) {
+            .card:hover {
+                border-color: var(--neon-cyan);
+                box-shadow: 0 0 20px var(--shadow-glow);
+                transform: translateY(-5px);
+                background: var(--card-hover-bg);
+            }
+            .tool:hover { border-color: var(--neon-pink); box-shadow: 0 0 15px var(--shadow-glow); transform: translateY(-2px); }
+        }
 
+        /* ── Footer ── */
+        footer { text-align: center; padding: 24px 0; border-top: 1px solid var(--border); color: #000; font-size: 13px; transition: border-color 0.3s; }
+        .footer-line { line-height: 1.8; }
+        .footer-line + .footer-line { margin-top: 2px; }
+        .footer-line .sep { opacity: 0.45; margin: 0 6px; }
+        footer a { color: #000; text-decoration: none; }
+        footer a:hover { text-decoration: underline; color: #000; }
+        footer img { width: 16px; height: 16px; margin-right: 4px; vertical-align: -3px; }
+        :root[data-theme="dark"] footer { color: #e0e0e0; }
+        :root[data-theme="dark"] footer a { color: #e0e0e0; }
+        :root[data-theme="dark"] footer a:hover { color: #e0e0e0; }
+
+        /* ── 回到顶部 ── */
+        .back-to-top {
+            position: fixed; right: 20px; bottom: 20px; z-index: 90;
+            width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+            background: var(--nav-bg); border: 1px solid var(--neon-cyan); color: var(--neon-cyan);
+            font-family: inherit; font-size: 18px; cursor: pointer; border-radius: 4px;
+            opacity: 0; visibility: hidden; transform: translateY(10px);
+            transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; transform: none; }
+        .back-to-top:hover { background: var(--neon-cyan); color: var(--btn-hover-text); }
+
+        /* ── 响应式：平板 / 手机 ── */
         @media (max-width: 768px) {
-            .nav-links { display: none; }
+            .menu-btn { display: flex; }
+            .nav-links {
+                display: none; position: absolute; top: 64px; left: 0; right: 0;
+                flex-direction: column; gap: 0; padding: 6px 24px 14px;
+                background: var(--nav-bg); backdrop-filter: blur(10px);
+                border-bottom: 1px solid var(--neon-cyan);
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { display: block; padding: 10px 0; font-size: 15px; }
+            .hero { padding: 120px 0 60px; }
             .stats { grid-template-columns: 1fr 1fr; }
             .grid, .tools-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 16px; }
+            .nav-right { gap: 10px; }
+            .nav-logo { font-size: 18px; }
+            .hero { padding: 104px 0 48px; }
+            .hero h1 { font-size: clamp(28px, 9vw, 40px); }
+            .hero p { font-size: 15px; margin-bottom: 32px; }
+            .section { padding: 56px 0; }
+            .section-title { font-size: 26px; }
+            .card { padding: 22px; }
+            .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .stat { padding: 16px; }
+            .stat-num { font-size: 26px; }
+            .btn { padding: 11px 22px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media print {
+            .navbar, .back-to-top { display: none !important; }
+            html { scrollbar-width: auto; }
+            body { background: #fff !important; color: #000 !important; }
+            .hero { padding: 24px 0; }
+            .card, .tool, .stat { background: #fff !important; border-color: #999 !important; box-shadow: none !important; }
+            .card, .tool { break-inside: avoid; }
+            footer { color: #000 !important; border-color: #999; }
+            footer a, a { color: #000 !important; }
         }
     </style>
 </head>
 <body>
     <nav class="navbar">
         <div class="container">
-            <div class="nav-logo">21306<span>.top</span></div>
+            <a href="./" class="nav-logo">21306<span>.top</span></a>
             <div class="nav-right">
-                <ul class="nav-links">
-                    <li><a href="#projects">./projects</a></li>
-                    <li><a href="#tools">./tools</a></li>
-                    <li><a href="https://github.com/TechBeet" target="_blank" rel="noopener">./github</a></li>
-                    <li><a href="./Sponsor/">./sponsor</a></li>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#projects" data-i18n="nav.projects">./projects</a></li>
+                    <li><a href="#tools" data-i18n="nav.tools">./tools</a></li>
+                    <li><a href="https://github.com/TechBeet" target="_blank" rel="noopener" data-i18n="nav.github">./github</a></li>
+                    <li><a href="./Sponsor/" data-i18n="nav.sponsor">./sponsor</a></li>
                 </ul>
-                <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">
+                <button class="lang-btn" onclick="toggleLang()" aria-label="切换语言 / Switch language"><span id="langLabel">EN</span></button>
+                <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题" data-i18n-aria="aria.theme">
                     <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
                     <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                    <span>Theme</span>
+                    <span data-i18n="btn.theme">Theme</span>
+                </button>
+                <button class="menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="打开菜单" aria-expanded="false" data-i18n-aria="aria.menu">
+                    <span></span><span></span><span></span>
                 </button>
             </div>
         </div>
@@ -234,36 +332,36 @@
 
     <section class="hero">
         <div class="container">
-            <div class="hero-badge">_ SYSTEM.ONLINE_ // 开放开源 · 硬核驱动</div>
-            <h1>构建硬核工具，<br><span class="gradient">解决真实痛点</span></h1>
-            <p>这里是 TechBeet（ZMH）的开源项目枢纽。专注于桌面应用与创意工具开发，从高速下载器到原生流量分析，从 LLM 本地部署到 3D 建模汉化，致力于用代码提升数字工作流的效率。</p>
+            <div class="hero-badge" data-i18n="hero.badge">_ SYSTEM.ONLINE_ // 开放开源 · 硬核驱动</div>
+            <h1 data-i18n-html="hero.title">构建硬核工具，<br><span class="gradient">解决真实痛点</span></h1>
+            <p data-i18n="hero.desc">这里是 TechBeet（ZMH）的开源项目枢纽。专注于桌面应用与创意工具开发，从高速下载器到原生流量分析，从 LLM 本地部署到 3D 建模汉化，致力于用代码提升数字工作流的效率。</p>
             
             <div class="hero-actions">
-                <a href="#projects" class="btn btn-primary">> 浏览项目</a>
-                <a href="https://github.com/TechBeet" target="_blank" rel="noopener" class="btn">> GitHub 主页</a>
-                <a href="./Sponsor/" class="btn">> 赞助支持</a>
+                <a href="#projects" class="btn btn-primary" data-i18n="hero.btn.projects">&gt; 浏览项目</a>
+                <a href="https://github.com/TechBeet" target="_blank" rel="noopener" class="btn" data-i18n="hero.btn.github">&gt; GitHub 主页</a>
+                <a href="./Sponsor/" class="btn" data-i18n="hero.btn.sponsor">&gt; 赞助支持</a>
             </div>
         </div>
     </section>
 
     <section class="section" id="projects">
         <div class="container">
-            <div class="section-label">// PROJECTS & REPOSITORIES</div>
-            <h2 class="section-title">开源项目与核心作品</h2>
-            <p class="section-desc">以下项目均已在 GitHub 开源，涵盖下载工具、LLM 控制台、流量分析、插件汉化等多个技术领域。</p>
+            <div class="section-label" data-i18n="projects.label">// PROJECTS &amp; REPOSITORIES</div>
+            <h2 class="section-title" data-i18n="projects.title">开源项目与核心作品</h2>
+            <p class="section-desc" data-i18n="projects.desc">以下项目均已在 GitHub 开源，涵盖下载工具、LLM 控制台、流量分析、插件汉化等多个技术领域。</p>
             
             <div class="grid">
                 <!-- ClassIn-DL -->
                 <div class="card">
                     <div class="card-icon">📹</div>
                     <h3 class="card-title">ClassIn-DL <span class="lang">Rust · Iced</span></h3>
-                    <p class="card-desc">
+                    <p class="card-desc" data-i18n="card.classin.desc">
                         基于 Rust + Iced 框架重写的 ClassIn 课程视频高速解析下载工具。支持从剪贴板智能解析课程请求头，多线程并发下载与断点续传，并配有现代化的响应式界面，可灵活调节并发数与筛选视频质量。
                     </p>
                     <div class="card-tags">
-                        <span class="tag">剪贴板解析</span>
-                        <span class="tag">断点续传</span>
-                        <span class="tag">跨平台</span>
+                        <span class="tag" data-i18n="tag.classin.1">剪贴板解析</span>
+                        <span class="tag" data-i18n="tag.classin.2">断点续传</span>
+                        <span class="tag" data-i18n="tag.classin.3">跨平台</span>
                         <span class="tag">v1.0.2</span>
                     </div>
                     <div class="card-links">
@@ -277,12 +375,12 @@
                 <div class="card">
                     <div class="card-icon">🔍</div>
                     <h3 class="card-title">FlowLens <span class="lang">Rust</span></h3>
-                    <p class="card-desc">
+                    <p class="card-desc" data-i18n="card.flowlens.desc">
                         Windows 原生无代理 HTTP/HTTPS 抓包与调试工具。通过 WFP、ETW 和本地根证书在系统协议栈中就地观察、解密流量，并支持进程归属（PID/路径）、HTTP/2、WebSocket 与 gRPC 解析，甚至集成了 MCP Server 供 AI Agent 查询。
                     </p>
                     <div class="card-tags">
-                        <span class="tag">无代理抓包</span>
-                        <span class="tag">进程归属</span>
+                        <span class="tag" data-i18n="tag.flowlens.1">无代理抓包</span>
+                        <span class="tag" data-i18n="tag.flowlens.2">进程归属</span>
                         <span class="tag">MCP Server</span>
                     </div>
                     <div class="card-links">
@@ -295,14 +393,14 @@
                 <div class="card">
                     <div class="card-icon">🦙</div>
                     <h3 class="card-title">LlamaUI <span class="lang">Rust · Tauri 2</span></h3>
-                    <p class="card-desc">
+                    <p class="card-desc" data-i18n-html="card.llamaui.desc">
                         基于 Tauri 2.x 的 LLM 本地部署桌面控制台，为 llama-server（llama.cpp）提供图形化管理。支持自动检测模型与可执行文件，提供普通/高级/专业三种参数模式，并具备 CPU/内存/GPU 实时性能监控与安全沙箱。
                         <br><small style="color: var(--neon-pink); display: block; margin-top: 8px;">⚠ 由于过大的维护压力，项目已于 2026.10.13 暂停更新。</small>
                     </p>
                     <div class="card-tags">
-                        <span class="tag">LLM 本地部署</span>
-                        <span class="tag">性能监控</span>
-                        <span class="tag warning">v0.7.0 · 已归档</span>
+                        <span class="tag" data-i18n="tag.llamaui.1">LLM 本地部署</span>
+                        <span class="tag" data-i18n="tag.llamaui.2">性能监控</span>
+                        <span class="tag warning" data-i18n="tag.llamaui.3">v0.7.0 · 已归档</span>
                     </div>
                     <div class="card-links">
                         <a href="https://github.com/TechBeet/LlamaUI" target="_blank" rel="noopener">[GitHub]</a>
@@ -314,12 +412,12 @@
                 <!-- Blender-plugin-to-ZH -->
                 <div class="card">
                     <div class="card-icon">🎨</div>
-                    <h3 class="card-title">Blender 插件汉化 <span class="lang">Python</span></h3>
-                    <p class="card-desc">
+                    <h3 class="card-title" data-i18n-html="card.blender.title">Blender 插件汉化 <span class="lang">Python</span></h3>
+                    <p class="card-desc" data-i18n="card.blender.desc">
                         精选 7 款 Blender 插件的简体中文汉化版本合集。涵盖 BlenderMCP（AI 辅助建模）、BlenderGIS（GIS 数据导入）、Blenderkit（3D 素材库）、Blosm（真实地形）、Quicksnap（快速吸附）、Step-importer（STEP 导入）与 Super-io（万能导入导出）。每个插件均提供原始版与汉化版 .zip 包，一键安装。
                     </p>
                     <div class="card-tags">
-                        <span class="tag">7 款插件</span>
+                        <span class="tag" data-i18n="tag.blender.1">7 款插件</span>
                         <span class="tag">Blender 3.0+</span>
                         <span class="tag">MIT</span>
                     </div>
@@ -333,13 +431,13 @@
                 <div class="card">
                     <div class="card-icon">🧱</div>
                     <h3 class="card-title">PCL-OpenCN <span class="lang">VB.NET</span></h3>
-                    <p class="card-desc">
+                    <p class="card-desc" data-i18n="card.pcl.desc">
                         基于 Plain Craft Launcher (PCL) 的分支版本，移除了原版中针对国内连接的限制，让 Minecraft 玩家能够更自由地使用这款广受欢迎的启动器。该项目属于社区维护的衍生版本。
                     </p>
                     <div class="card-tags">
                         <span class="tag">Minecraft</span>
-                        <span class="tag">启动器</span>
-                        <span class="tag">社区分支</span>
+                        <span class="tag" data-i18n="tag.pcl.2">启动器</span>
+                        <span class="tag" data-i18n="tag.pcl.3">社区分支</span>
                         <span class="tag">v2.99.0.1</span>
                     </div>
                     <div class="card-links">
@@ -352,13 +450,13 @@
                 <div class="card">
                     <div class="card-icon">🌐</div>
                     <h3 class="card-title">21306.top <span class="lang">HTML / CSS / JS</span></h3>
-                    <p class="card-desc">
+                    <p class="card-desc" data-i18n="card.site.desc">
                         您当前正在浏览的这个站点。纯前端技术栈构建，零后端依赖，可直接部署于任意静态托管平台。不仅承载项目展示与工具导航，还发布了「语文 6 班 5 组」的学生报纸（支持横版 A4 排版与多版本索引）。
                     </p>
                     <div class="card-tags">
-                        <span class="tag">静态站点</span>
+                        <span class="tag" data-i18n="tag.site.1">静态站点</span>
                         <span class="tag">WebGL</span>
-                        <span class="tag">学生报纸</span>
+                        <span class="tag" data-i18n="tag.site.3">学生报纸</span>
                     </div>
                     <div class="card-links">
                         <a href="https://github.com/TechBeet/21306.top" target="_blank" rel="noopener">[GitHub]</a>
@@ -369,92 +467,270 @@
 
             <!-- Stats -->
             <div class="stats">
-                <div class="stat"><div class="stat-num">6</div><div class="stat-label">公开仓库</div></div>
-                <div class="stat"><div class="stat-num">4</div><div class="stat-label">主要语言</div></div>
-                <div class="stat"><div class="stat-num">4</div><div class="stat-label">累计 Stars</div></div>
-                <div class="stat"><div class="stat-num">2024</div><div class="stat-label">起持续开源</div></div>
+                <div class="stat"><div class="stat-num">6</div><div class="stat-label" data-i18n="stat.1">公开仓库</div></div>
+                <div class="stat"><div class="stat-num">4</div><div class="stat-label" data-i18n="stat.2">主要语言</div></div>
+                <div class="stat"><div class="stat-num">4</div><div class="stat-label" data-i18n="stat.3">累计 Stars</div></div>
+                <div class="stat"><div class="stat-num">2024</div><div class="stat-label" data-i18n="stat.4">起持续开源</div></div>
             </div>
         </div>
     </section>
 
     <section class="section" id="tools">
         <div class="container">
-            <div class="section-label">// TOOLS & EXPERIMENTS</div>
-            <h2 class="section-title">实用工具与在线实验</h2>
-            <p class="section-desc">轻量级 Web 工具，无需安装，打开即用。</p>
+            <div class="section-label" data-i18n="tools.label">// TOOLS &amp; EXPERIMENTS</div>
+            <h2 class="section-title" data-i18n="tools.title">实用工具与在线实验</h2>
+            <p class="section-desc" data-i18n="tools.desc">轻量级 Web 工具，无需安装，打开即用。</p>
             <div class="tools-grid">
                 <a href="./clock/" class="tool">
                     <div class="tool-icon">⏱️</div>
                     <div>
-                        <div class="tool-name">模拟时钟</div>
-                        <div class="tool-desc">全屏模拟时钟，支持多端自适应与全屏显示</div>
+                        <div class="tool-name" data-i18n="tool.clock.name">模拟时钟</div>
+                        <div class="tool-desc" data-i18n="tool.clock.desc">全屏模拟时钟，支持多端自适应与全屏显示</div>
                     </div>
                 </a>
                 <a href="./vsbm/" class="tool">
                     <div class="tool-icon">⚡</div>
                     <div>
-                        <div class="tool-name">毒蘑菇性能测试</div>
-                        <div class="tool-desc">WebGL Mandelbulb 渲染，测试设备 GPU 性能</div>
+                        <div class="tool-name" data-i18n="tool.vsbm.name">毒蘑菇性能测试</div>
+                        <div class="tool-desc" data-i18n="tool.vsbm.desc">WebGL Mandelbulb 渲染，测试设备 GPU 性能</div>
                     </div>
                 </a>
                 <a href="./ship/" class="tool">
                     <div class="tool-icon">⛵</div>
                     <div>
-                        <div class="tool-name">中国古代船型船队</div>
-                        <div class="tool-desc">五艘船型三维重建，可拆解查看构件与实测／推演标注</div>
+                        <div class="tool-name" data-i18n="tool.ship.name">中国古代船型船队</div>
+                        <div class="tool-desc" data-i18n="tool.ship.desc">五艘船型三维重建，可拆解查看构件与实测／推演标注</div>
                     </div>
                 </a>
                 <a href="./np/" class="tool">
                     <div class="tool-icon">📰</div>
                     <div>
-                        <div class="tool-name">语文 5 组的神秘报纸</div>
-                        <div class="tool-desc">报纸版本索引，含三份版面、图片稿与 PDF 海报</div>
+                        <div class="tool-name" data-i18n="tool.np.name">语文 5 组的神秘报纸</div>
+                        <div class="tool-desc" data-i18n="tool.np.desc">报纸版本索引，含三份版面、图片稿与 PDF 海报</div>
                     </div>
                 </a>
             </div>
         </div>
     </section>
 
-    <footer>
-        <div class="container">
-            © 2025–2026 ZMH (TechBeet) · 21306.top 
-            <br style="margin-bottom: 8px;">
-            <a href="https://github.com/TechBeet" target="_blank" rel="noopener">GitHub</a> | 
-            <a href="https://qm.qq.com/q/PlUBdzqZCm" target="_blank" rel="noopener">QQ 群</a> | 
-            <a href="./Sponsor/">赞助支持</a>
-            <br><small style="color: var(--text-dim); opacity: 0.5;">POWERED BY VANILLA JS · NO BACKEND · STATIC SITE</small>
+<footer>
+    <div class="container">
+        <div class="footer-line">© 2024–2026 TechBeet</div>
+        <div class="footer-line">
+            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026086216号-1</a>
+            <span class="sep">|</span>
+            <a href="https://beian.mps.gov.cn/#/query/webSearch?code=11010802051667" target="_blank" rel="noopener"><img src="/images/beian.png" alt="公安备案图标">京公网安备11010802051667号</a>
         </div>
-    </footer>
+        <div class="footer-line">
+            <a href="https://github.com/TechBeet" target="_blank" rel="noopener">GitHub</a>
+            <span class="sep">|</span>
+            <a href="https://wpa.qq.com/msgrd?v=3&uin=2130606191&site=qq&menu=yes" target="_blank" rel="noopener">QQ: 2130606191</a>
+            <span class="sep">|</span>
+            <a href="./Sponsor/" data-i18n="footer.sponsor">赞助支持</a>
+        </div>
+    </div>
+</footer>
+
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部" data-i18n-aria="aria.top">↑</button>
 
     <script>
-        // 主题控制逻辑
+        // ── 主题控制 ──
         const root = document.documentElement;
-        
-        // 获取系统偏好
+
         const getPreferredTheme = () => {
             const savedTheme = localStorage.getItem('theme');
             if (savedTheme) return savedTheme;
             return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         };
 
-        // 应用主题
         const setTheme = (theme) => {
             root.setAttribute('data-theme', theme);
             localStorage.setItem('theme', theme);
         };
 
-        // 手动切换
         window.toggleTheme = () => {
             const currentTheme = root.getAttribute('data-theme');
             setTheme(currentTheme === 'dark' ? 'light' : 'dark');
         };
 
-        // 监听系统主题变化（仅当用户未手动设置过时生效）
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
             if (!localStorage.getItem('theme')) {
                 setTheme(e.matches ? 'dark' : 'light');
             }
         });
+
+        // ── 国际化字典（首页） ──
+        const I18N = {
+            zh: {
+                'page.title': '21306.top | ZMH 的极客工作台 · 开源项目与硬核工具',
+                'nav.projects': './projects',
+                'nav.tools': './tools',
+                'nav.github': './github',
+                'nav.sponsor': './sponsor',
+                'btn.theme': '主题',
+                'aria.theme': '切换主题',
+                'aria.menu': '打开菜单',
+                'aria.top': '回到顶部',
+                'hero.badge': '_ SYSTEM.ONLINE_ // 开放开源 · 硬核驱动',
+                'hero.title': '构建硬核工具，<br><span class="gradient">解决真实痛点</span>',
+                'hero.desc': '这里是 TechBeet（ZMH）的开源项目枢纽。专注于桌面应用与创意工具开发，从高速下载器到原生流量分析，从 LLM 本地部署到 3D 建模汉化，致力于用代码提升数字工作流的效率。',
+                'hero.btn.projects': '> 浏览项目',
+                'hero.btn.github': '> GitHub 主页',
+                'hero.btn.sponsor': '> 赞助支持',
+                'projects.label': '// PROJECTS & REPOSITORIES',
+                'projects.title': '开源项目与核心作品',
+                'projects.desc': '以下项目均已在 GitHub 开源，涵盖下载工具、LLM 控制台、流量分析、插件汉化等多个技术领域。',
+                'card.classin.desc': '基于 Rust + Iced 框架重写的 ClassIn 课程视频高速解析下载工具。支持从剪贴板智能解析课程请求头，多线程并发下载与断点续传，并配有现代化的响应式界面，可灵活调节并发数与筛选视频质量。',
+                'tag.classin.1': '剪贴板解析',
+                'tag.classin.2': '断点续传',
+                'tag.classin.3': '跨平台',
+                'card.flowlens.desc': 'Windows 原生无代理 HTTP/HTTPS 抓包与调试工具。通过 WFP、ETW 和本地根证书在系统协议栈中就地观察、解密流量，并支持进程归属（PID/路径）、HTTP/2、WebSocket 与 gRPC 解析，甚至集成了 MCP Server 供 AI Agent 查询。',
+                'tag.flowlens.1': '无代理抓包',
+                'tag.flowlens.2': '进程归属',
+                'card.llamaui.desc': '基于 Tauri 2.x 的 LLM 本地部署桌面控制台，为 llama-server（llama.cpp）提供图形化管理。支持自动检测模型与可执行文件，提供普通/高级/专业三种参数模式，并具备 CPU/内存/GPU 实时性能监控与安全沙箱。<br><small style="color: var(--neon-pink); display: block; margin-top: 8px;">⚠ 由于过大的维护压力，项目已于 2026.10.13 暂停更新。</small>',
+                'tag.llamaui.1': 'LLM 本地部署',
+                'tag.llamaui.2': '性能监控',
+                'tag.llamaui.3': 'v0.7.0 · 已归档',
+                'card.blender.title': 'Blender 插件汉化 <span class="lang">Python</span>',
+                'card.blender.desc': '精选 7 款 Blender 插件的简体中文汉化版本合集。涵盖 BlenderMCP（AI 辅助建模）、BlenderGIS（GIS 数据导入）、Blenderkit（3D 素材库）、Blosm（真实地形）、Quicksnap（快速吸附）、Step-importer（STEP 导入）与 Super-io（万能导入导出）。每个插件均提供原始版与汉化版 .zip 包，一键安装。',
+                'tag.blender.1': '7 款插件',
+                'card.pcl.desc': '基于 Plain Craft Launcher (PCL) 的分支版本，移除了原版中针对国内连接的限制，让 Minecraft 玩家能够更自由地使用这款广受欢迎的启动器。该项目属于社区维护的衍生版本。',
+                'tag.pcl.2': '启动器',
+                'tag.pcl.3': '社区分支',
+                'card.site.desc': '您当前正在浏览的这个站点。纯前端技术栈构建，零后端依赖，可直接部署于任意静态托管平台。不仅承载项目展示与工具导航，还发布了「语文 6 班 5 组」的学生报纸（支持横版 A4 排版与多版本索引）。',
+                'tag.site.1': '静态站点',
+                'tag.site.3': '学生报纸',
+                'stat.1': '公开仓库',
+                'stat.2': '主要语言',
+                'stat.3': '累计 Stars',
+                'stat.4': '起持续开源',
+                'tools.label': '// TOOLS & EXPERIMENTS',
+                'tools.title': '实用工具与在线实验',
+                'tools.desc': '轻量级 Web 工具，无需安装，打开即用。',
+                'tool.clock.name': '模拟时钟',
+                'tool.clock.desc': '全屏模拟时钟，支持多端自适应与全屏显示',
+                'tool.vsbm.name': '毒蘑菇性能测试',
+                'tool.vsbm.desc': 'WebGL Mandelbulb 渲染，测试设备 GPU 性能',
+                'tool.ship.name': '中国古代船型船队',
+                'tool.ship.desc': '五艘船型三维重建，可拆解查看构件与实测／推演标注',
+                'tool.np.name': '语文 5 组的神秘报纸',
+                'tool.np.desc': '报纸版本索引，含三份版面、图片稿与 PDF 海报',
+                'footer.sponsor': '赞助支持'
+            },
+            en: {
+                'page.title': "21306.top | ZMH's Geek Workbench · Open-Source Projects & Hard-Core Tools",
+                'nav.projects': './projects',
+                'nav.tools': './tools',
+                'nav.github': './github',
+                'nav.sponsor': './sponsor',
+                'btn.theme': 'Theme',
+                'aria.theme': 'Toggle theme',
+                'aria.menu': 'Toggle menu',
+                'aria.top': 'Back to top',
+                'hero.badge': '_ SYSTEM.ONLINE_ // OPEN SOURCE · HARD-CORE DRIVEN',
+                'hero.title': 'Build hardcore tools,<br><span class="gradient">solve real problems</span>',
+                'hero.desc': 'Welcome to the open-source hub of TechBeet (ZMH). Focused on desktop applications and creative tools — from high-speed downloaders to native traffic analysis, from local LLM deployment to 3D modeling localization — using code to boost the efficiency of digital workflows.',
+                'hero.btn.projects': '> Browse Projects',
+                'hero.btn.github': '> GitHub Profile',
+                'hero.btn.sponsor': '> Sponsor',
+                'projects.label': '// PROJECTS & REPOSITORIES',
+                'projects.title': 'Open-Source Projects & Core Works',
+                'projects.desc': 'All projects below are open-sourced on GitHub, covering download tools, LLM consoles, traffic analysis, plugin localization and more.',
+                'card.classin.desc': 'A high-speed ClassIn course video parser and downloader rewritten with Rust + Iced. It parses course request headers from the clipboard, supports multi-threaded concurrent downloads and resumable transfers, and ships a modern responsive UI with adjustable concurrency and video-quality filters.',
+                'tag.classin.1': 'Clipboard Parsing',
+                'tag.classin.2': 'Resumable Transfer',
+                'tag.classin.3': 'Cross-platform',
+                'card.flowlens.desc': 'A native, proxy-less HTTP/HTTPS capture and debugging tool for Windows. It observes and decrypts traffic in place within the system stack via WFP, ETW and a local root certificate, supports process attribution (PID/path), HTTP/2, WebSocket and gRPC parsing, and even integrates an MCP Server for AI agents to query.',
+                'tag.flowlens.1': 'Agentless Capture',
+                'tag.flowlens.2': 'Process Attribution',
+                'card.llamaui.desc': 'A local LLM desktop console based on Tauri 2.x that provides a GUI for llama-server (llama.cpp). It auto-detects models and executables, offers Basic/Advanced/Pro parameter modes, and includes real-time CPU/memory/GPU monitoring plus a secure sandbox.<br><small style="color: var(--neon-pink); display: block; margin-top: 8px;">⚠ Due to heavy maintenance burden, this project has been paused since 2026.10.13.</small>',
+                'tag.llamaui.1': 'Local LLM Deployment',
+                'tag.llamaui.2': 'Performance Monitoring',
+                'tag.llamaui.3': 'v0.7.0 · Archived',
+                'card.blender.title': 'Blender Add-on Localization <span class="lang">Python</span>',
+                'card.blender.desc': 'A collection of Simplified Chinese localizations for 7 selected Blender add-ons. It covers BlenderMCP (AI-assisted modeling), BlenderGIS (GIS data import), Blenderkit (3D asset library), Blosm (real terrain), Quicksnap (quick snapping), Step-importer (STEP import) and Super-io (universal import/export). Each add-on ships original and localized .zip packages for one-click installation.',
+                'tag.blender.1': '7 Add-ons',
+                'card.pcl.desc': 'A fork of Plain Craft Launcher (PCL) that removes the original restrictions on domestic connections, allowing Minecraft players to use this popular launcher more freely. This is a community-maintained derivative.',
+                'tag.pcl.2': 'Launcher',
+                'tag.pcl.3': 'Community Fork',
+                'card.site.desc': 'The site you are browsing right now. Built purely with front-end tech and zero backend dependencies, deployable on any static hosting platform. It hosts project showcases and tool navigation, and also publishes the student newspaper of "Chinese Class 6, Group 5" (landscape A4 layout with multi-version index).',
+                'tag.site.1': 'Static Site',
+                'tag.site.3': 'Student Newspaper',
+                'stat.1': 'Public Repos',
+                'stat.2': 'Main Languages',
+                'stat.3': 'Total Stars',
+                'stat.4': 'Open-Source Since',
+                'tools.label': '// TOOLS & EXPERIMENTS',
+                'tools.title': 'Utilities & Online Experiments',
+                'tools.desc': 'Lightweight web tools — no installation, just open and use.',
+                'tool.clock.name': 'Analog Clock',
+                'tool.clock.desc': 'Full-screen analog clock with responsive layout and fullscreen support.',
+                'tool.vsbm.name': 'Toxic Mushroom Benchmark',
+                'tool.vsbm.desc': 'WebGL Mandelbulb rendering to benchmark GPU performance.',
+                'tool.ship.name': 'Ancient Chinese Ship Fleet',
+                'tool.ship.desc': '3D reconstruction of five ship types, with disassembly views and measured/simulated annotations.',
+                'tool.np.name': 'Chinese Class 5 Group Newspaper',
+                'tool.np.desc': 'Newspaper version index with three layouts, image drafts and PDF posters.',
+                'footer.sponsor': 'Sponsor'
+            }
+        };
+
+        const getLang = () => {
+            const saved = localStorage.getItem('lang');
+            if (saved === 'zh' || saved === 'en') return saved;
+            return (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+        };
+
+        function applyI18n(lang) {
+            const dict = I18N[lang] || I18N.zh;
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+            document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                const k = el.getAttribute('data-i18n');
+                if (dict[k] !== undefined) el.textContent = dict[k];
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+                const k = el.getAttribute('data-i18n-html');
+                if (dict[k] !== undefined) el.innerHTML = dict[k];
+            });
+            document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+                const k = el.getAttribute('data-i18n-aria');
+                if (dict[k] !== undefined) el.setAttribute('aria-label', dict[k]);
+            });
+            if (dict['page.title']) document.title = dict['page.title'];
+            const label = document.getElementById('langLabel');
+            if (label) label.textContent = lang === 'zh' ? 'EN' : '中文';
+        }
+
+        window.toggleLang = () => {
+            const next = getLang() === 'zh' ? 'en' : 'zh';
+            localStorage.setItem('lang', next);
+            applyI18n(next);
+        };
+
+        applyI18n(getLang());
+
+        // ── 汉堡菜单 ──
+        window.toggleMenu = () => {
+            const links = document.getElementById('navLinks');
+            const btn = document.getElementById('menuBtn');
+            const open = links.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        document.querySelectorAll('#navLinks a').forEach(function (a) {
+            a.addEventListener('click', function () {
+                const links = document.getElementById('navLinks');
+                if (links.classList.contains('open')) {
+                    links.classList.remove('open');
+                    document.getElementById('menuBtn').setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+
+        // ── 回到顶部 ──
+        const backTop = document.getElementById('backToTop');
+        const onScroll = () => backTop.classList.toggle('visible', window.scrollY > 400);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
     </script>
 </body>
 </html>
