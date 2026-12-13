@@ -3,134 +3,168 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>赞助支持 | 21306.top</title>
-    <!-- 主题初始化脚本：在页面渲染前执行，防止闪烁 -->
+    <title>21306.top | 赞助支持 · 支持 TechBeet 开源项目</title>
+
+<link rel="canonical" href="https://21306.top/Sponsor/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="21306.top">
+<meta property="og:title" content="21306.top | 赞助支持 · 支持 TechBeet 开源项目">
+<meta property="og:description" content="支持 TechBeet (ZMH) 的开源项目，可通过 BTC、ETH、USDT、SOL 等币种赞助。">
+<meta property="og:url" content="https://21306.top/Sponsor/">
+<meta name="twitter:card" content="summary">
+    <meta name="description" content="支持 TechBeet (ZMH) 的开源项目，可通过 BTC、ETH、USDT、SOL 等币种赞助。">
+    <meta name="theme-color" content="#050505">
+    <!-- 主题 / 语言初始化脚本：在页面渲染前执行，防止闪烁 -->
     <script>
         (function() {
             var savedTheme = localStorage.getItem('theme');
             var theme = savedTheme ? savedTheme : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
             document.documentElement.setAttribute('data-theme', theme);
+            var savedLang = localStorage.getItem('lang');
+            if (savedLang === 'zh' || savedLang === 'en') {
+                document.documentElement.lang = savedLang === 'zh' ? 'zh-CN' : 'en';
+            }
         })();
     </script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* ── 护眼版配色变量 ── */
+        /* ── 主题变量定义（与首页一致） ── */
         :root, :root[data-theme="light"] {
-            --bg: #f8fafc;
-            --bg-grid: #e2e8f0;
-            --card-bg: rgba(255, 255, 255, 0.8);
-            --card-hover-bg: #ffffff;
-            --text: #1e293b;
-            --text-dim: #64748b;
-            --accent-blue: #0284c7;
-            --accent-green: #15803d;
-            --accent-red: #dc2626;
-            --border: #cbd5e1;
-            --nav-bg: rgba(248, 250, 252, 0.85);
-            --shadow-glow: rgba(2, 132, 199, 0.1);
-            --desc-bg: #f1f5f9;
+            --bg: #f4f6fb;
+            --bg-grid: #e0e5ec;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-hover-bg: rgba(255, 255, 255, 1);
+            --text: #1a1d2e;
+            --text-dim: #5a6270;
+            --neon-pink: #d900d9;
+            --neon-cyan: #0088cc;
+            --neon-green: #008f00;
+            --border: #1a1d2e;
+            --shadow-glow: rgba(0, 136, 204, 0.15);
+            --nav-bg: rgba(244, 246, 251, 0.9);
+            --btn-hover-text: #fff;
         }
 
         :root[data-theme="dark"] {
-            --bg: #0f172a; 
-            --bg-grid: #1e293b;
-            --card-bg: rgba(30, 41, 59, 0.6); 
-            --card-hover-bg: rgba(30, 41, 59, 0.9);
-            --text: #e2e8f0; 
-            --text-dim: #94a3b8; 
-            --accent-blue: #38bdf8; 
-            --accent-green: #4ade80; 
-            --accent-red: #f87171; 
-            --border: #334155;
-            --nav-bg: rgba(15, 23, 42, 0.85);
-            --shadow-glow: rgba(56, 189, 248, 0.15);
-            --desc-bg: rgba(15, 23, 42, 0.4);
+            --bg: #050505;
+            --bg-grid: #111;
+            --card-bg: rgba(10, 10, 10, 0.8);
+            --card-hover-bg: rgba(15, 15, 15, 0.9);
+            --text: #e0e0e0;
+            --text-dim: #888;
+            --neon-pink: #ff00ff;
+            --neon-cyan: #00ffff;
+            --neon-green: #39ff14;
+            --border: #333;
+            --shadow-glow: rgba(0, 255, 255, 0.1);
+            --nav-bg: rgba(5, 5, 5, 0.9);
+            --btn-hover-text: #000;
         }
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        
+
+        html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--neon-pink) var(--bg); }
+
         body {
             background-color: var(--bg);
             background-image: 
                 linear-gradient(var(--bg-grid) 1px, transparent 1px),
                 linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
-            background-size: 40px 40px;
+            background-size: 30px 30px;
             color: var(--text);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-family: 'Fira Code', monospace;
             line-height: 1.6;
             overflow-x: hidden;
             transition: background-color 0.3s, color 0.3s;
-            min-height: 100vh;
-            padding-top: 80px;
         }
         
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+        ::-webkit-scrollbar-thumb { background: var(--neon-pink); border-radius: 0; }
         
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* 键盘焦点可见 */
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--neon-cyan);
+            outline-offset: 2px;
+        }
 
         /* ── Navbar ── */
         .navbar {
             position: fixed; top: 0; left: 0; right: 0; height: 64px;
-            background: var(--nav-bg); backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
+            background: var(--nav-bg); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--neon-cyan);
             z-index: 100; display: flex; align-items: center;
             transition: background-color 0.3s, border-color 0.3s;
         }
         .navbar .container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
-        .nav-logo { font-size: 20px; font-weight: 700; color: var(--text); letter-spacing: -0.5px; text-decoration: none; font-family: 'Courier New', Courier, monospace; }
-        .nav-logo span { color: var(--accent-blue); }
+        .nav-logo { font-size: 20px; font-weight: 700; color: var(--text); text-shadow: 0 0 10px var(--neon-cyan); letter-spacing: -0.5px; text-decoration: none; }
+        .nav-logo span { color: var(--neon-pink); }
         .nav-right { display: flex; align-items: center; gap: 20px; }
         .nav-links { display: flex; gap: 20px; list-style: none; }
-        .nav-links a { color: var(--text-dim); text-decoration: none; transition: all 0.3s; font-size: 14px; font-weight: 500; }
-        .nav-links a:hover { color: var(--accent-blue); }
+        .nav-links a { color: var(--text); text-decoration: none; transition: all 0.3s; font-size: 14px; }
+        .nav-links a:hover, .nav-links a.current { color: var(--neon-pink); text-shadow: 0 0 8px var(--neon-pink); }
 
-        /* 主题切换按钮 */
-        .theme-btn {
-            background: var(--card-bg); border: 1px solid var(--border);
-            color: var(--text); padding: 6px 12px; border-radius: 6px;
+        /* 主题切换 / 语言切换按钮 */
+        .theme-btn, .lang-btn {
+            background: transparent; border: 1px solid var(--border);
+            color: var(--text); padding: 4px 10px; border-radius: 4px;
             font-family: inherit; cursor: pointer; transition: all 0.2s;
-            display: flex; align-items: center; gap: 8px; font-size: 13px;
+            display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px;
         }
-        .theme-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
-        .theme-btn svg { width: 16px; height: 16px; }
+        .theme-btn:hover, .lang-btn:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); box-shadow: 0 0 10px var(--shadow-glow); }
+        .theme-btn svg { width: 14px; height: 14px; }
+        .lang-btn { min-width: 38px; letter-spacing: 0.5px; }
         [data-theme="dark"] .sun-icon { display: block; }
         [data-theme="dark"] .moon-icon { display: none; }
         [data-theme="light"] .sun-icon { display: none; }
         [data-theme="light"] .moon-icon { display: block; }
 
-        /* ── Header ── */
-        header { text-align: center; margin-bottom: 3rem; padding-top: 2rem; }
-        h1 { font-size: clamp(2rem, 4vw, 2.5rem); margin-bottom: 0.5rem; color: var(--text); font-weight: 800; letter-spacing: -1px; }
-        h1 .highlight { color: var(--accent-blue); }
-        p.subtitle { color: var(--text-dim); font-size: 1.05rem; }
+        /* 汉堡菜单按钮（移动端） */
+        .menu-btn {
+            display: none; flex-direction: column; justify-content: center; gap: 4px;
+            width: 36px; height: 32px; padding: 0 8px; background: transparent;
+            border: 1px solid var(--border); border-radius: 4px; cursor: pointer;
+        }
+        .menu-btn span { display: block; height: 2px; background: var(--text); transition: transform 0.2s, opacity 0.2s; }
+        .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+        .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+        .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+        /* ── Header（与首页 Hero 对齐） ── */
+        header { text-align: center; padding: 160px 0 80px; }
+        .hero-badge {
+            display: inline-block; padding: 6px 16px; border: 1px solid var(--neon-green);
+            color: var(--neon-green); margin-bottom: 24px; border-radius: 4px;
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.1); font-size: 14px;
+            transition: all 0.3s;
+        }
+        h1 { font-size: clamp(32px, 6vw, 56px); margin-bottom: 20px; color: var(--text); font-weight: 700; }
+        h1 .highlight { color: var(--neon-cyan); text-shadow: 0 0 20px var(--shadow-glow); }
+        p.subtitle { color: var(--text-dim); font-size: 16px; max-width: 640px; margin: 0 auto; }
 
         /* ── Grid & Cards ── */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
             gap: 24px;
-            margin-bottom: 60px;
+            margin-bottom: 40px;
         }
 
         .card {
             background: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 24px;
-            transition: all 0.3s ease;
+            padding: 30px;
+            position: relative;
+            transition: all 0.3s;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
             display: flex;
             flex-direction: column;
-            backdrop-filter: blur(10px);
         }
 
-        .card:hover {
-            border-color: var(--accent-blue);
-            box-shadow: 0 8px 24px var(--shadow-glow);
-            transform: translateY(-4px);
-            background: var(--card-hover-bg);
-        }
+        .card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--neon-pink); }
 
         .card-header {
             display: flex;
@@ -138,20 +172,19 @@
             align-items: center;
             margin-bottom: 12px;
             padding-bottom: 12px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px dashed var(--border);
         }
 
-        .coin-name { font-size: 1.25rem; font-weight: 700; color: var(--text); display: flex; align-items: baseline; gap: 8px; }
-        .coin-name span { font-size: 0.85rem; color: var(--text-dim); font-weight: 500; }
+        .coin-name { font-size: 20px; font-weight: 700; color: var(--text); display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+        .coin-name span { font-size: 12px; color: var(--neon-cyan); font-weight: 400; }
 
         .network-badge {
-            font-size: 0.75rem;
+            font-size: 12px;
             padding: 4px 10px;
-            border-radius: 20px;
-            font-weight: 600;
             border: 1px solid var(--border);
-            color: var(--text-dim);
-            background: rgba(0,0,0,0.1);
+            color: var(--neon-green);
+            font-weight: 400;
+            background: transparent;
         }
 
         /* 网络徽章定制颜色 */
@@ -164,60 +197,57 @@
         :root[data-theme="dark"] .net-trx { color: #f87171; border-color: #f87171; }
         :root[data-theme="dark"] .net-sol { color: #34d399; border-color: #34d399; }
 
-        /* 新增：详细说明区块 */
+        /* 详细说明区块 */
         .card-desc {
-            font-size: 0.85rem;
+            font-size: 14px;
             color: var(--text-dim);
-            background: var(--desc-bg);
-            padding: 10px 14px;
-            border-radius: 6px;
-            margin-bottom: 16px;
-            border-left: 3px solid var(--accent-blue);
-            line-height: 1.5;
+            background: transparent;
+            padding: 0;
+            margin-bottom: 20px;
+            border-left: none;
+            line-height: 1.6;
+            flex-grow: 1;
         }
         
-        .card-desc strong { color: var(--accent-red); font-weight: 600; }
+        .card-desc strong { color: var(--neon-pink); font-weight: 600; }
 
-        .data-group { margin-bottom: 16px; flex-grow: 1; }
+        .data-group { margin-bottom: 16px; }
         .data-group:last-child { margin-bottom: 0; }
-        .data-label { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 8px; font-weight: 500; }
+        .data-label { font-size: 13px; color: var(--text-dim); margin-bottom: 8px; }
 
         .address-box {
             display: flex;
-            background: var(--bg);
+            background: transparent;
             border: 1px solid var(--border);
-            border-radius: 8px;
             padding: 12px;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
             transition: border-color 0.2s;
         }
-        .address-box:hover { border-color: var(--text-dim); }
 
         .address-text {
-            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
-            font-size: 0.85rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
             word-break: break-all;
             user-select: all;
             color: var(--text);
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
-        .tag-warning { color: var(--accent-red); font-weight: 600; }
+        .tag-warning { color: var(--neon-pink); font-weight: 600; }
 
         /* ── 按钮 ── */
         .copy-btn {
-            background: var(--card-bg);
-            color: var(--text);
-            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
             padding: 8px 16px;
-            border-radius: 6px;
             font-family: inherit;
-            font-size: 0.85rem;
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.3s;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -225,18 +255,18 @@
         }
 
         .copy-btn:hover {
-            border-color: var(--accent-blue);
-            color: var(--accent-blue);
-            background: rgba(56, 189, 248, 0.05);
+            background: var(--neon-cyan);
+            color: var(--btn-hover-text);
+            box-shadow: 0 0 20px var(--neon-cyan);
         }
         
-        .copy-btn.danger { color: var(--accent-red); border-color: var(--accent-red); }
-        .copy-btn.danger:hover { background: rgba(248, 113, 113, 0.1); }
+        .copy-btn.danger { color: var(--neon-pink); border-color: var(--neon-pink); }
+        .copy-btn.danger:hover { background: var(--neon-pink); color: var(--btn-hover-text); box-shadow: 0 0 20px var(--neon-pink); }
 
         .copy-btn.copied {
-            border-color: var(--accent-green);
-            color: var(--accent-green);
-            background: rgba(74, 222, 128, 0.1);
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+            background: transparent;
         }
 
         /* ── 提示框 (Toast) ── */
@@ -246,26 +276,102 @@
             left: 50%;
             transform: translateX(-50%) translateY(20px);
             background-color: var(--bg);
-            color: var(--accent-green);
-            border: 1px solid var(--accent-green);
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
             padding: 12px 24px;
-            border-radius: 8px;
             font-weight: 600;
             font-size: 14px;
             opacity: 0;
             pointer-events: none;
             transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
             z-index: 1000;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            box-shadow: 0 0 20px var(--shadow-glow);
         }
 
         .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
+        /* ── Footer（与首页一致的 3 行紧凑结构） ── */
+        footer { text-align: center; padding: 24px 0; border-top: 1px solid var(--border); color: #000; font-size: 13px; margin-top: 40px; transition: border-color 0.3s; }
+        .footer-line { line-height: 1.8; }
+        .footer-line + .footer-line { margin-top: 2px; }
+        .footer-line .sep { opacity: 0.45; margin: 0 6px; }
+        footer a { color: #000; text-decoration: none; }
+        footer a:hover { text-decoration: underline; color: #000; }
+        footer img { width: 16px; height: 16px; margin-right: 4px; vertical-align: -3px; }
+        :root[data-theme="dark"] footer { color: #e0e0e0; }
+        :root[data-theme="dark"] footer a { color: #e0e0e0; }
+        :root[data-theme="dark"] footer a:hover { color: #e0e0e0; }
+
+        /* ── 回到顶部 ── */
+        .back-to-top {
+            position: fixed; right: 20px; bottom: 20px; z-index: 90;
+            width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+            background: var(--nav-bg); border: 1px solid var(--neon-cyan); color: var(--neon-cyan);
+            font-family: inherit; font-size: 18px; cursor: pointer; border-radius: 4px;
+            opacity: 0; visibility: hidden; transform: translateY(10px);
+            transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; transform: none; }
+        .back-to-top:hover { background: var(--neon-cyan); color: var(--btn-hover-text); }
+
+        /* 仅在有精确指针（鼠标）的设备上启用位移悬停 */
+        @media (hover: hover) {
+            .card:hover {
+                border-color: var(--neon-cyan);
+                box-shadow: 0 0 20px var(--shadow-glow);
+                transform: translateY(-5px);
+                background: var(--card-hover-bg);
+            }
+        }
+
+        /* ── 响应式：平板 / 手机 ── */
         @media (max-width: 768px) {
-            .nav-links { display: none; }
+            .menu-btn { display: flex; }
+            .nav-links {
+                display: none; position: absolute; top: 64px; left: 0; right: 0;
+                flex-direction: column; gap: 0; padding: 6px 24px 14px;
+                background: var(--nav-bg); backdrop-filter: blur(10px);
+                border-bottom: 1px solid var(--neon-cyan);
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { display: block; padding: 10px 0; font-size: 15px; }
+            header { padding: 120px 0 60px; }
             .grid { grid-template-columns: 1fr; }
             .address-box { flex-direction: column; align-items: stretch; gap: 8px; }
             .copy-btn { width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 16px; }
+            .nav-right { gap: 10px; }
+            .nav-logo { font-size: 18px; }
+            header { padding: 104px 0 48px; }
+            h1 { font-size: clamp(28px, 9vw, 40px); }
+            p.subtitle { font-size: 15px; }
+            .card { padding: 22px; }
+            .coin-name { font-size: 18px; }
+            .copy-btn { padding: 10px 16px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media print {
+            .navbar, .back-to-top { display: none !important; }
+            html { scrollbar-width: auto; }
+            body { background: #fff !important; color: #000 !important; }
+            header { padding: 24px 0; }
+            .card { background: #fff !important; border-color: #999 !important; box-shadow: none !important; }
+            .card { break-inside: avoid; }
+            .address-text { color: #000 !important; }
+            footer { color: #000 !important; border-color: #999; }
+            footer a, a { color: #000 !important; }
         }
     </style>
 </head>
@@ -276,14 +382,20 @@
         <div class="container">
             <a href="../" class="nav-logo">21306<span>.top</span></a>
             <div class="nav-right">
-                <ul class="nav-links">
-                    <li><a href="../#projects">项目展示</a></li>
-                    <li><a href="../#tools">实用工具</a></li>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="../#projects" data-i18n="nav.projects">./projects</a></li>
+                    <li><a href="../#tools" data-i18n="nav.tools">./tools</a></li>
+                    <li><a href="https://github.com/TechBeet" target="_blank" rel="noopener" data-i18n="nav.github">./github</a></li>
+                    <li><a href="./" class="current" data-i18n="nav.sponsor">./sponsor</a></li>
                 </ul>
-                <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">
+                <button class="lang-btn" onclick="toggleLang()" aria-label="切换语言 / Switch language"><span id="langLabel">EN</span></button>
+                <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题" data-i18n-aria="aria.theme">
                     <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
                     <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                    <span>切换主题</span>
+                    <span data-i18n="btn.theme">主题</span>
+                </button>
+                <button class="menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="打开菜单" aria-expanded="false" data-i18n-aria="aria.menu">
+                    <span></span><span></span><span></span>
                 </button>
             </div>
         </div>
@@ -291,8 +403,9 @@
 
     <div class="container">
         <header>
-            <h1>☕ <span class="highlight">赞助支持</span></h1>
-            <p class="subtitle">感谢您的支持！请选择您方便的币种进行赞助。</p>
+            <div class="hero-badge" data-i18n="header.badge">_ SPONSOR.ONLINE_ // 开源无价 · 赞助有爱</div>
+            <h1 data-i18n-html="header.title">☕ <span class="highlight">赞助支持</span></h1>
+            <p class="subtitle" data-i18n="header.subtitle">感谢您的支持！请选择您方便的币种进行赞助。</p>
         </header>
 
         <div class="grid">
@@ -302,14 +415,14 @@
                     <div class="coin-name">BTC <span>Bitcoin</span></div>
                     <span class="network-badge net-mainnet">SEGWITBTC</span>
                 </div>
-                <div class="card-desc">
+                <div class="card-desc" data-i18n-html="btc.desc">
                     比特币原生主网 <strong>SegWit (隔离见证)</strong> 地址（bc1 开头）。<strong>请勿</strong>使用闪电网络或其他侧链转入。
                 </div>
                 <div class="data-group">
-                    <div class="data-label">收款地址</div>
+                    <div class="data-label" data-i18n="label.address">收款地址</div>
                     <div class="address-box">
                         <span class="address-text">bc1q8lctlsas6sn7se2ltdjrkwcs0whp94pjg2gprv</span>
-                        <button class="copy-btn" onclick="copyText('bc1q8lctlsas6sn7se2ltdjrkwcs0whp94pjg2gprv', this)">复制</button>
+                        <button class="copy-btn" onclick="copyText('bc1q8lctlsas6sn7se2ltdjrkwcs0whp94pjg2gprv', this)" data-i18n="btn.copy">复制</button>
                     </div>
                 </div>
             </div>
@@ -320,14 +433,14 @@
                     <div class="coin-name">ETH <span>Ethereum</span></div>
                     <span class="network-badge net-eth">ERC20</span>
                 </div>
-                <div class="card-desc">
+                <div class="card-desc" data-i18n-html="eth.desc">
                     以太坊原生代币。请确保接收网络为 <strong>Ethereum (ERC20)</strong>。转账前请确保您的钱包内有充足的 ETH 作为 Gas 费。
                 </div>
                 <div class="data-group">
-                    <div class="data-label">收款地址</div>
+                    <div class="data-label" data-i18n="label.address">收款地址</div>
                     <div class="address-box">
                         <span class="address-text">0xbffdb6493ea20d3ee19685698bf0a8ed1b20b536</span>
-                        <button class="copy-btn" onclick="copyText('0xbffdb6493ea20d3ee19685698bf0a8ed1b20b536', this)">复制</button>
+                        <button class="copy-btn" onclick="copyText('0xbffdb6493ea20d3ee19685698bf0a8ed1b20b536', this)" data-i18n="btn.copy">复制</button>
                     </div>
                 </div>
             </div>
@@ -338,14 +451,14 @@
                     <div class="coin-name">USDT <span>Tether</span></div>
                     <span class="network-badge net-eth">ERC20</span>
                 </div>
-                <div class="card-desc">
+                <div class="card-desc" data-i18n-html="usdt.desc">
                     泰达币。当前地址仅支持 <strong>Ethereum (ERC20)</strong> 网络。<strong>请勿</strong>使用 TRC20、BEP20 或其他网络，否则资产将丢失。
                 </div>
                 <div class="data-group">
-                    <div class="data-label">收款地址</div>
+                    <div class="data-label" data-i18n="label.address">收款地址</div>
                     <div class="address-box">
                         <span class="address-text">0xbffdb6493ea20d3ee19685698bf0a8ed1b20b536</span>
-                        <button class="copy-btn" onclick="copyText('0xbffdb6493ea20d3ee19685698bf0a8ed1b20b536', this)">复制</button>
+                        <button class="copy-btn" onclick="copyText('0xbffdb6493ea20d3ee19685698bf0a8ed1b20b536', this)" data-i18n="btn.copy">复制</button>
                     </div>
                 </div>
             </div>
@@ -356,14 +469,14 @@
                     <div class="coin-name">BNB <span>Binance Coin</span></div>
                     <span class="network-badge net-bsc">BEP20</span>
                 </div>
-                <div class="card-desc">
+                <div class="card-desc" data-i18n-html="bnb.desc">
                     币安币。接收网络为 <strong>BNB Smart Chain (BEP20)</strong>。转账时需预留极少量 BNB 作为网络手续费。
                 </div>
                 <div class="data-group">
-                    <div class="data-label">收款地址</div>
+                    <div class="data-label" data-i18n="label.address">收款地址</div>
                     <div class="address-box">
                         <span class="address-text">0xbffdb6493ea20d3ee19685698bf0a8ed1b20b536</span>
-                        <button class="copy-btn" onclick="copyText('0xbffdb6493ea20d3ee19685698bf0a8ed1b20b536', this)">复制</button>
+                        <button class="copy-btn" onclick="copyText('0xbffdb6493ea20d3ee19685698bf0a8ed1b20b536', this)" data-i18n="btn.copy">复制</button>
                     </div>
                 </div>
             </div>
@@ -374,14 +487,14 @@
                     <div class="coin-name">SOL <span>Solana</span></div>
                     <span class="network-badge net-sol">SOL</span>
                 </div>
-                <div class="card-desc">
+                <div class="card-desc" data-i18n-html="sol.desc">
                     Solana 原生代币。仅支持 <strong>Solana 主网</strong>。请勿跨链转入，建议从支持 Solana 的钱包或交易所直接提现。
                 </div>
                 <div class="data-group">
-                    <div class="data-label">收款地址</div>
+                    <div class="data-label" data-i18n="label.address">收款地址</div>
                     <div class="address-box">
                         <span class="address-text">HP929PDavzBYQjrkKmogyXAuZGXavCWTAPR6JYwEb7tU</span>
-                        <button class="copy-btn" onclick="copyText('HP929PDavzBYQjrkKmogyXAuZGXavCWTAPR6JYwEb7tU', this)">复制</button>
+                        <button class="copy-btn" onclick="copyText('HP929PDavzBYQjrkKmogyXAuZGXavCWTAPR6JYwEb7tU', this)" data-i18n="btn.copy">复制</button>
                     </div>
                 </div>
             </div>
@@ -392,21 +505,21 @@
                     <div class="coin-name">XRP <span>XRP</span></div>
                     <span class="network-badge net-mainnet">XRP Ledger</span>
                 </div>
-                <div class="card-desc">
+                <div class="card-desc" data-i18n-html="xrp.desc">
                     XRP 主网。转账需支付极少量的 XRP 作为手续费。<strong>下方 Tag 必须填写</strong>，否则资金无法到账。
                 </div>
                 <div class="data-group">
-                    <div class="data-label">收款地址</div>
+                    <div class="data-label" data-i18n="label.address">收款地址</div>
                     <div class="address-box">
                         <span class="address-text">rNxp4h8apvRis6mJf9Sh8C6iRxfrDWN7AV</span>
-                        <button class="copy-btn" onclick="copyText('rNxp4h8apvRis6mJf9Sh8C6iRxfrDWN7AV', this)">复制</button>
+                        <button class="copy-btn" onclick="copyText('rNxp4h8apvRis6mJf9Sh8C6iRxfrDWN7AV', this)" data-i18n="btn.copy">复制</button>
                     </div>
                 </div>
                 <div class="data-group">
-                    <div class="data-label" style="color: var(--accent-red);">标签 / 备注 (必须填写)</div>
-                    <div class="address-box" style="border-color: var(--accent-red);">
+                    <div class="data-label" style="color: var(--neon-pink);" data-i18n="label.tag">标签 / 备注 (必须填写)</div>
+                    <div class="address-box" style="border-color: var(--neon-pink);">
                         <span class="address-text tag-warning">500439599</span>
-                        <button class="copy-btn danger" onclick="copyText('500439599', this)">复制 Tag</button>
+                        <button class="copy-btn danger" onclick="copyText('500439599', this)" data-i18n="btn.copyTag">复制 Tag</button>
                     </div>
                 </div>
             </div>
@@ -417,14 +530,14 @@
                     <div class="coin-name">DOGE <span>Dogecoin</span></div>
                     <span class="network-badge net-mainnet">DOGE</span>
                 </div>
-                <div class="card-desc">
+                <div class="card-desc" data-i18n-html="doge.desc">
                     狗狗币主网。请确认网络为 <strong>Dogecoin</strong>。转账需支付极低的手续费（通常为 0.01 DOGE 左右）。
                 </div>
                 <div class="data-group">
-                    <div class="data-label">收款地址</div>
+                    <div class="data-label" data-i18n="label.address">收款地址</div>
                     <div class="address-box">
                         <span class="address-text">DB9JAeXavR4Lr8E5LhA9njjqHg5hkR7ud1</span>
-                        <button class="copy-btn" onclick="copyText('DB9JAeXavR4Lr8E5LhA9njjqHg5hkR7ud1', this)">复制</button>
+                        <button class="copy-btn" onclick="copyText('DB9JAeXavR4Lr8E5LhA9njjqHg5hkR7ud1', this)" data-i18n="btn.copy">复制</button>
                     </div>
                 </div>
             </div>
@@ -435,14 +548,14 @@
                     <div class="coin-name">TRX <span>Tron</span></div>
                     <span class="network-badge net-trx">TRC20</span>
                 </div>
-                <div class="card-desc">
+                <div class="card-desc" data-i18n-html="trx.desc">
                     波场币。接收网络为 <strong>Tron (TRC20)</strong>。转账需消耗能量或燃烧少量 TRX 作为手续费。
                 </div>
                 <div class="data-group">
-                    <div class="data-label">收款地址</div>
+                    <div class="data-label" data-i18n="label.address">收款地址</div>
                     <div class="address-box">
                         <span class="address-text">TNnawuaM94JAH2XnY7HEtFzUaRwff4zQob</span>
-                        <button class="copy-btn" onclick="copyText('TNnawuaM94JAH2XnY7HEtFzUaRwff4zQob', this)">复制</button>
+                        <button class="copy-btn" onclick="copyText('TNnawuaM94JAH2XnY7HEtFzUaRwff4zQob', this)" data-i18n="btn.copy">复制</button>
                     </div>
                 </div>
             </div>
@@ -453,14 +566,14 @@
                     <div class="coin-name">ADA <span>Cardano</span></div>
                     <span class="network-badge net-mainnet">ADA</span>
                 </div>
-                <div class="card-desc">
+                <div class="card-desc" data-i18n-html="ada.desc">
                     Cardano 主网。请确保发送网络为 <strong>Cardano</strong>。转账手续费极低，需使用支持 Shelley 地址的现代钱包。
                 </div>
                 <div class="data-group">
-                    <div class="data-label">收款地址</div>
+                    <div class="data-label" data-i18n="label.address">收款地址</div>
                     <div class="address-box">
                         <span class="address-text">addr1vylnxzlfj96cq697pd9d0wp70w0naemaf33yp5esr446qlc32an92</span>
-                        <button class="copy-btn" onclick="copyText('addr1vylnxzlfj96cq697pd9d0wp70w0naemaf33yp5esr446qlc32an92', this)">复制</button>
+                        <button class="copy-btn" onclick="copyText('addr1vylnxzlfj96cq697pd9d0wp70w0naemaf33yp5esr446qlc32an92', this)" data-i18n="btn.copy">复制</button>
                     </div>
                 </div>
             </div>
@@ -471,14 +584,14 @@
                     <div class="coin-name">DOT <span>Polkadot</span></div>
                     <span class="network-badge net-bsc">BEP20</span>
                 </div>
-                <div class="card-desc">
+                <div class="card-desc" data-i18n-html="dot.desc">
                     <strong>注意：此地址接收的是 BEP20 网络的 DOT 代币</strong>（BSC 链上的封装资产），并非 Polkadot 原生主网！请务必选择 BNB Smart Chain 转账。
                 </div>
                 <div class="data-group">
-                    <div class="data-label">收款地址</div>
+                    <div class="data-label" data-i18n="label.address">收款地址</div>
                     <div class="address-box">
                         <span class="address-text">0xbffdb6493ea20d3ee19685698bf0a8ed1b20b536</span>
-                        <button class="copy-btn" onclick="copyText('0xbffdb6493ea20d3ee19685698bf0a8ed1b20b536', this)">复制</button>
+                        <button class="copy-btn" onclick="copyText('0xbffdb6493ea20d3ee19685698bf0a8ed1b20b536', this)" data-i18n="btn.copy">复制</button>
                     </div>
                 </div>
             </div>
@@ -489,14 +602,14 @@
                     <div class="coin-name">SHIB <span>Shiba INU</span></div>
                     <span class="network-badge net-eth">ERC20</span>
                 </div>
-                <div class="card-desc">
+                <div class="card-desc" data-i18n-html="shib.desc">
                     柴犬币。接收网络为 <strong>Ethereum (ERC20)</strong>。请勿使用 BSC 网络或其他链上的 SHIB。需备有 ETH 付 Gas 费。
                 </div>
                 <div class="data-group">
-                    <div class="data-label">收款地址</div>
+                    <div class="data-label" data-i18n="label.address">收款地址</div>
                     <div class="address-box">
                         <span class="address-text">0xbffdb6493ea20d3ee19685698bf0a8ed1b20b536</span>
-                        <button class="copy-btn" onclick="copyText('0xbffdb6493ea20d3ee19685698bf0a8ed1b20b536', this)">复制</button>
+                        <button class="copy-btn" onclick="copyText('0xbffdb6493ea20d3ee19685698bf0a8ed1b20b536', this)" data-i18n="btn.copy">复制</button>
                     </div>
                 </div>
             </div>
@@ -507,14 +620,14 @@
                     <div class="coin-name">LTC <span>Litecoin</span></div>
                     <span class="network-badge net-mainnet">LTC</span>
                 </div>
-                <div class="card-desc">
+                <div class="card-desc" data-i18n-html="ltc.desc">
                     莱特币主网。请确认发送网络为 <strong>Litecoin</strong>。请勿使用其底层分叉代币。
                 </div>
                 <div class="data-group">
-                    <div class="data-label">收款地址</div>
+                    <div class="data-label" data-i18n="label.address">收款地址</div>
                     <div class="address-box">
                         <span class="address-text">LRAJMfK2fckzzVnLNHdgvfx5Rm4Be5piZS</span>
-                        <button class="copy-btn" onclick="copyText('LRAJMfK2fckzzVnLNHdgvfx5Rm4Be5piZS', this)">复制</button>
+                        <button class="copy-btn" onclick="copyText('LRAJMfK2fckzzVnLNHdgvfx5Rm4Be5piZS', this)" data-i18n="btn.copy">复制</button>
                     </div>
                 </div>
             </div>
@@ -525,14 +638,14 @@
                     <div class="coin-name">BCH <span>Bitcoin Cash</span></div>
                     <span class="network-badge net-mainnet">BCH</span>
                 </div>
-                <div class="card-desc">
+                <div class="card-desc" data-i18n-html="bch.desc">
                     比特币现金主网。请确保使用的是 <strong>BCH 网络</strong>，避免与 BTC 网络混淆。
                 </div>
                 <div class="data-group">
-                    <div class="data-label">收款地址</div>
+                    <div class="data-label" data-i18n="label.address">收款地址</div>
                     <div class="address-box">
                         <span class="address-text">16GbK23PVAHNyVirS4Q6chFmjKzFwioQNQ</span>
-                        <button class="copy-btn" onclick="copyText('16GbK23PVAHNyVirS4Q6chFmjKzFwioQNQ', this)">复制</button>
+                        <button class="copy-btn" onclick="copyText('16GbK23PVAHNyVirS4Q6chFmjKzFwioQNQ', this)" data-i18n="btn.copy">复制</button>
                     </div>
                 </div>
             </div>
@@ -543,14 +656,14 @@
                     <div class="coin-name">ZEC <span>Zcash</span></div>
                     <span class="network-badge net-mainnet">ZEC</span>
                 </div>
-                <div class="card-desc">
+                <div class="card-desc" data-i18n-html="zec.desc">
                     Zcash 主网。此地址为透明地址（T-Address，以 t 开头）。请确保发送网络为 <strong>Zcash</strong>。
                 </div>
                 <div class="data-group">
-                    <div class="data-label">收款地址</div>
+                    <div class="data-label" data-i18n="label.address">收款地址</div>
                     <div class="address-box">
                         <span class="address-text">tex13a0u83jhj7rluk90ltpp7m4f6uj5urhvhrxule</span>
-                        <button class="copy-btn" onclick="copyText('tex13a0u83jhj7rluk90ltpp7m4f6uj5urhvhrxule', this)">复制</button>
+                        <button class="copy-btn" onclick="copyText('tex13a0u83jhj7rluk90ltpp7m4f6uj5urhvhrxule', this)" data-i18n="btn.copy">复制</button>
                     </div>
                 </div>
             </div>
@@ -561,24 +674,44 @@
                     <div class="coin-name">ALGO <span>Algorand</span></div>
                     <span class="network-badge net-mainnet">ALGO</span>
                 </div>
-                <div class="card-desc">
+                <div class="card-desc" data-i18n-html="algo.desc">
                     Algorand 主网。转账手续费极低（仅需 0.001 ALGO）。请确认接收网络为 <strong>Algorand</strong>。
                 </div>
                 <div class="data-group">
-                    <div class="data-label">收款地址</div>
+                    <div class="data-label" data-i18n="label.address">收款地址</div>
                     <div class="address-box">
                         <span class="address-text">NVY2BU7JNI4HJRGXVSOUNZBOYX7FEKCV73XZ4HD2BJ26KXYXM3QPRLKFEQ</span>
-                        <button class="copy-btn" onclick="copyText('NVY2BU7JNI4HJRGXVSOUNZBOYX7FEKCV73XZ4HD2BJ26KXYXM3QPRLKFEQ', this)">复制</button>
+                        <button class="copy-btn" onclick="copyText('NVY2BU7JNI4HJRGXVSOUNZBOYX7FEKCV73XZ4HD2BJ26KXYXM3QPRLKFEQ', this)" data-i18n="btn.copy">复制</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="toast" id="toast">✔ 已成功复制到剪贴板！</div>
+<footer>
+    <div class="container">
+        <div class="footer-line">© 2024–2026 TechBeet</div>
+        <div class="footer-line">
+            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026086216号-1</a>
+            <span class="sep">|</span>
+            <a href="https://beian.mps.gov.cn/#/query/webSearch?code=11010802051667" target="_blank" rel="noopener"><img src="/images/beian.png" alt="公安备案图标">京公网安备11010802051667号</a>
+        </div>
+        <div class="footer-line">
+            <a href="https://github.com/TechBeet" target="_blank" rel="noopener">GitHub</a>
+            <span class="sep">|</span>
+            <a href="https://wpa.qq.com/msgrd?v=3&uin=2130606191&site=qq&menu=yes" target="_blank" rel="noopener">QQ: 2130606191</a>
+            <span class="sep">|</span>
+            <a href="./" data-i18n="footer.sponsor">赞助支持</a>
+        </div>
+    </div>
+</footer>
+
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部" data-i18n-aria="aria.top">↑</button>
+
+    <div class="toast" id="toast" data-i18n="toast.copied">✔ 已成功复制到剪贴板！</div>
 
     <script>
-        // 主题控制逻辑
+        // ── 主题控制逻辑 ──
         const root = document.documentElement;
         
         const getPreferredTheme = () => {
@@ -603,7 +736,147 @@
             }
         });
 
-        // 复制功能
+        // ── 国际化字典（赞助页） ──
+        const I18N = {
+            zh: {
+                'page.title': '21306.top | 赞助支持 · 支持 TechBeet 开源项目',
+                'nav.projects': './projects',
+                'nav.tools': './tools',
+                'nav.github': './github',
+                'nav.sponsor': './sponsor',
+                'btn.theme': '主题',
+                'aria.theme': '切换主题',
+                'aria.menu': '打开菜单',
+                'aria.top': '回到顶部',
+                'header.badge': '_ SPONSOR.ONLINE_ // 开源无价 · 赞助有爱',
+                'header.title': '☕ <span class="highlight">赞助支持</span>',
+                'header.subtitle': '感谢您的支持！请选择您方便的币种进行赞助。',
+                'label.address': '收款地址',
+                'label.tag': '标签 / 备注 (必须填写)',
+                'btn.copy': '复制',
+                'btn.copyTag': '复制 Tag',
+                'btc.desc': '比特币原生主网 <strong>SegWit (隔离见证)</strong> 地址（bc1 开头）。<strong>请勿</strong>使用闪电网络或其他侧链转入。',
+                'eth.desc': '以太坊原生代币。请确保接收网络为 <strong>Ethereum (ERC20)</strong>。转账前请确保您的钱包内有充足的 ETH 作为 Gas 费。',
+                'usdt.desc': '泰达币。当前地址仅支持 <strong>Ethereum (ERC20)</strong> 网络。<strong>请勿</strong>使用 TRC20、BEP20 或其他网络，否则资产将丢失。',
+                'bnb.desc': '币安币。接收网络为 <strong>BNB Smart Chain (BEP20)</strong>。转账时需预留极少量 BNB 作为网络手续费。',
+                'sol.desc': 'Solana 原生代币。仅支持 <strong>Solana 主网</strong>。请勿跨链转入，建议从支持 Solana 的钱包或交易所直接提现。',
+                'xrp.desc': 'XRP 主网。转账需支付极少量的 XRP 作为手续费。<strong>下方 Tag 必须填写</strong>，否则资金无法到账。',
+                'doge.desc': '狗狗币主网。请确认网络为 <strong>Dogecoin</strong>。转账需支付极低的手续费（通常为 0.01 DOGE 左右）。',
+                'trx.desc': '波场币。接收网络为 <strong>Tron (TRC20)</strong>。转账需消耗能量或燃烧少量 TRX 作为手续费。',
+                'ada.desc': 'Cardano 主网。请确保发送网络为 <strong>Cardano</strong>。转账手续费极低，需使用支持 Shelley 地址的现代钱包。',
+                'dot.desc': '<strong>注意：此地址接收的是 BEP20 网络的 DOT 代币</strong>（BSC 链上的封装资产），并非 Polkadot 原生主网！请务必选择 BNB Smart Chain 转账。',
+                'shib.desc': '柴犬币。接收网络为 <strong>Ethereum (ERC20)</strong>。请勿使用 BSC 网络或其他链上的 SHIB。需备有 ETH 付 Gas 费。',
+                'ltc.desc': '莱特币主网。请确认发送网络为 <strong>Litecoin</strong>。请勿使用其底层分叉代币。',
+                'bch.desc': '比特币现金主网。请确保使用的是 <strong>BCH 网络</strong>，避免与 BTC 网络混淆。',
+                'zec.desc': 'Zcash 主网。此地址为透明地址（T-Address，以 t 开头）。请确保发送网络为 <strong>Zcash</strong>。',
+                'algo.desc': 'Algorand 主网。转账手续费极低（仅需 0.001 ALGO）。请确认接收网络为 <strong>Algorand</strong>。',
+                'toast.copied': '✔ 已成功复制到剪贴板！',
+                'toast.copiedBtn': '✔ 已复制',
+                'alert.copyFail': '复制失败，请手动选择复制',
+                'footer.sponsor': '赞助支持'
+            },
+            en: {
+                'page.title': "21306.top | Sponsor · Support TechBeet's Open-Source Projects",
+                'nav.projects': './projects',
+                'nav.tools': './tools',
+                'nav.github': './github',
+                'nav.sponsor': './sponsor',
+                'btn.theme': 'Theme',
+                'aria.theme': 'Toggle theme',
+                'aria.menu': 'Toggle menu',
+                'aria.top': 'Back to top',
+                'header.badge': '_ SPONSOR.ONLINE_ // OPEN SOURCE · SPONSORSHIP WITH LOVE',
+                'header.title': '☕ <span class="highlight">Sponsor</span>',
+                'header.subtitle': 'Thank you for your support! Pick whichever coin is convenient for you.',
+                'label.address': 'Address',
+                'label.tag': 'Tag / Memo (required)',
+                'btn.copy': 'Copy',
+                'btn.copyTag': 'Copy Tag',
+                'btc.desc': 'Native Bitcoin mainnet <strong>SegWit</strong> address (starts with bc1). <strong>Do not</strong> send via Lightning Network or other sidechains.',
+                'eth.desc': 'Native Ethereum token. Make sure the receiving network is <strong>Ethereum (ERC20)</strong>. Ensure your wallet holds enough ETH for gas before transferring.',
+                'usdt.desc': 'Tether. This address only supports the <strong>Ethereum (ERC20)</strong> network. <strong>Do not</strong> use TRC20, BEP20 or any other network, or the assets will be lost.',
+                'bnb.desc': 'BNB. The receiving network is <strong>BNB Smart Chain (BEP20)</strong>. Keep a tiny amount of BNB for network fees.',
+                'sol.desc': 'Native Solana token. <strong>Solana mainnet only</strong>. Do not bridge from other chains; withdraw directly from a Solana-compatible wallet or exchange.',
+                'xrp.desc': 'XRP Ledger. Transfers require a tiny amount of XRP as fees. <strong>The Tag below is mandatory</strong>, otherwise funds will not arrive.',
+                'doge.desc': 'Dogecoin mainnet. Confirm the network is <strong>Dogecoin</strong>. Transfer fees are extremely low (usually around 0.01 DOGE).',
+                'trx.desc': 'Tron. The receiving network is <strong>Tron (TRC20)</strong>. Transfers consume energy or burn a small amount of TRX as fees.',
+                'ada.desc': 'Cardano mainnet. Make sure the sending network is <strong>Cardano</strong>. Fees are extremely low; use a modern wallet with Shelley address support.',
+                'dot.desc': '<strong>Note: this address receives BEP20 DOT tokens</strong> (wrapped assets on BSC), not native Polkadot mainnet DOT! Be sure to select BNB Smart Chain.',
+                'shib.desc': 'Shiba Inu. The receiving network is <strong>Ethereum (ERC20)</strong>. Do not send SHIB on BSC or other chains. ETH is needed for gas.',
+                'ltc.desc': 'Litecoin mainnet. Confirm the sending network is <strong>Litecoin</strong>. Do not use its underlying fork tokens.',
+                'bch.desc': 'Bitcoin Cash mainnet. Make sure you are on the <strong>BCH network</strong> to avoid confusion with BTC.',
+                'zec.desc': 'Zcash mainnet. This is a transparent address (T-Address, starts with t). Make sure the sending network is <strong>Zcash</strong>.',
+                'algo.desc': 'Algorand mainnet. Transfer fees are extremely low (only 0.001 ALGO). Confirm the receiving network is <strong>Algorand</strong>.',
+                'toast.copied': '✔ Copied to clipboard!',
+                'toast.copiedBtn': '✔ Copied',
+                'alert.copyFail': 'Copy failed, please select and copy manually',
+                'footer.sponsor': 'Sponsor'
+            }
+        };
+
+        const getLang = () => {
+            const saved = localStorage.getItem('lang');
+            if (saved === 'zh' || saved === 'en') return saved;
+            return (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+        };
+
+        function applyI18n(lang) {
+            const dict = I18N[lang] || I18N.zh;
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+            document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                const k = el.getAttribute('data-i18n');
+                if (dict[k] !== undefined) el.textContent = dict[k];
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+                const k = el.getAttribute('data-i18n-html');
+                if (dict[k] !== undefined) el.innerHTML = dict[k];
+            });
+            document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+                const k = el.getAttribute('data-i18n-aria');
+                if (dict[k] !== undefined) el.setAttribute('aria-label', dict[k]);
+            });
+            if (dict['page.title']) document.title = dict['page.title'];
+            const label = document.getElementById('langLabel');
+            if (label) label.textContent = lang === 'zh' ? 'EN' : '中文';
+        }
+
+        const t = (k) => {
+            const dict = I18N[getLang()] || I18N.zh;
+            return dict[k] !== undefined ? dict[k] : k;
+        };
+
+        window.toggleLang = () => {
+            const next = getLang() === 'zh' ? 'en' : 'zh';
+            localStorage.setItem('lang', next);
+            applyI18n(next);
+        };
+
+        applyI18n(getLang());
+
+        // ── 汉堡菜单 ──
+        window.toggleMenu = () => {
+            const links = document.getElementById('navLinks');
+            const btn = document.getElementById('menuBtn');
+            const open = links.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        document.querySelectorAll('#navLinks a').forEach(function (a) {
+            a.addEventListener('click', function () {
+                const links = document.getElementById('navLinks');
+                if (links.classList.contains('open')) {
+                    links.classList.remove('open');
+                    document.getElementById('menuBtn').setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+
+        // ── 回到顶部 ──
+        const backTop = document.getElementById('backToTop');
+        const onScroll = () => backTop.classList.toggle('visible', window.scrollY > 400);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // ── 复制功能 ──
         const toast = document.getElementById('toast');
         
         function copyText(text, btnElement) {
@@ -632,14 +905,14 @@
                 showSuccess(btnElement);
             } catch (err) {
                 console.error('Fallback: Oops, unable to copy', err);
-                alert('复制失败，请手动选择复制');
+                alert(t('alert.copyFail'));
             }
             document.body.removeChild(textArea);
         }
 
         function showSuccess(btn) {
             const originalText = btn.innerText;
-            btn.innerText = '✔ 已复制';
+            btn.innerText = t('toast.copiedBtn');
             btn.classList.add('copied');
             
             toast.classList.add('show');
