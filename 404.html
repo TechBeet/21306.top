@@ -1,47 +1,127 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-	<meta name="theme-color" content="#000000">
-	<title>404 - 页面不存在</title>
+	<meta name="theme-color" content="#050505">
+	<title>404 · 页面不存在 | 21306.top</title>
 
 <link rel="canonical" href="https://21306.top/404.html">
 <meta name="robots" content="noindex, follow">
+	<!-- 主题初始化脚本：在页面渲染前执行，防止闪烁 -->
+	<script>
+		(function() {
+			var savedTheme = localStorage.getItem('theme');
+			var theme = savedTheme ? savedTheme : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+			document.documentElement.setAttribute('data-theme', theme);
+		})();
+	</script>
+	<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet">
 	<style>
-		:root {
-			--energy-color: #00f3ff;
+		/* ── 主题变量（与站点一致） ── */
+		:root, :root[data-theme="light"] {
+			--bg: #f4f6fb;
+			--bg-grid: #e0e5ec;
+			--text: #1a1d2e;
+			--text-dim: #5a6270;
+			--neon-pink: #d900d9;
+			--neon-cyan: #0088cc;
+			--border: #1a1d2e;
+			--shadow-glow: rgba(0, 136, 204, 0.15);
+			--nav-bg: rgba(244, 246, 251, 0.9);
+			--btn-hover-text: #fff;
+		}
+
+		:root[data-theme="dark"] {
+			--bg: #050505;
+			--bg-grid: #111;
+			--text: #e0e0e0;
+			--text-dim: #888;
+			--neon-pink: #ff00ff;
+			--neon-cyan: #00ffff;
+			--border: #333;
+			--shadow-glow: rgba(0, 255, 255, 0.1);
+			--nav-bg: rgba(5, 5, 5, 0.9);
+			--btn-hover-text: #000;
 		}
 
 		*,
 		*::before,
 		*::after {
 			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
 		}
 
 		html {
 			height: 100%;
+			scrollbar-width: thin;
+			scrollbar-color: var(--neon-cyan) var(--bg);
 		}
 
 		body {
-			margin: 0;
-			background: #000;
+			background-color: var(--bg);
+			background-image:
+				linear-gradient(var(--bg-grid) 1px, transparent 1px),
+				linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+			background-size: 30px 30px;
+			color: var(--text);
 			min-height: 100vh;
 			min-height: 100dvh;
 			overflow: hidden;
-			font-family: 'Arial', 'Helvetica Neue', Helvetica, sans-serif;
+			font-family: 'Fira Code', monospace;
 			-webkit-tap-highlight-color: transparent;
 			-webkit-text-size-adjust: 100%;
+			transition: background-color 0.3s, color 0.3s;
 		}
 
-		/* ---------- 舞台容器：整体自适应居中 ---------- */
+		::-webkit-scrollbar { width: 8px; }
+		::-webkit-scrollbar-track { background: var(--bg); }
+		::-webkit-scrollbar-thumb { background: var(--neon-cyan); border-radius: 0; }
+
+		.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+		/* 键盘焦点可见 */
+		a:focus-visible, button:focus-visible {
+			outline: 2px solid var(--neon-cyan);
+			outline-offset: 2px;
+		}
+
+		/* ── Navbar（与站点一致） ── */
+		.navbar {
+			position: fixed; top: 0; left: 0; right: 0; height: 64px;
+			background: var(--nav-bg); backdrop-filter: blur(10px);
+			border-bottom: 1px solid var(--neon-cyan);
+			z-index: 100; display: flex; align-items: center;
+			transition: background-color 0.3s, border-color 0.3s;
+		}
+		.navbar .container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+		.nav-logo { font-size: 20px; font-weight: 700; color: var(--text); text-shadow: 0 0 10px var(--shadow-glow); letter-spacing: -0.5px; text-decoration: none; }
+		.nav-logo span { color: var(--neon-pink); }
+		.nav-right { display: flex; align-items: center; gap: 20px; }
+
+		/* 主题切换按钮 */
+		.theme-btn {
+			background: transparent; border: 1px solid var(--border);
+			color: var(--text); padding: 4px 10px; border-radius: 4px;
+			font-family: inherit; cursor: pointer; transition: all 0.2s;
+			display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px;
+		}
+		.theme-btn:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); box-shadow: 0 0 10px var(--shadow-glow); }
+		.theme-btn svg { width: 14px; height: 14px; }
+		[data-theme="dark"] .sun-icon { display: block; }
+		[data-theme="dark"] .moon-icon { display: none; }
+		[data-theme="light"] .sun-icon { display: none; }
+		[data-theme="light"] .moon-icon { display: block; }
+
+		/* ── 舞台容器：整体自适应居中 ── */
 		.energy-field {
 			position: relative;
 			width: 100%;
 			height: 100vh;
 			height: 100dvh;
-			padding-top: calc(16px + env(safe-area-inset-top));
+			padding-top: calc(64px + 16px + env(safe-area-inset-top));
 			padding-right: calc(16px + env(safe-area-inset-right));
 			padding-bottom: calc(16px + env(safe-area-inset-bottom));
 			padding-left: calc(16px + env(safe-area-inset-left));
@@ -53,7 +133,7 @@
 			overflow: hidden;
 		}
 
-		/* ---------- 传送门 + 文字层 ---------- */
+		/* ── 传送门 + 文字层 ── */
 		.stage {
 			position: relative;
 			flex: 0 0 auto;
@@ -68,13 +148,13 @@
 			width: 100%;
 			height: 100%;
 			border-radius: 70%;
-			border: clamp(3px, 0.7vmin, 5px) solid var(--energy-color);
-			box-shadow: 0 0 clamp(26px, 9vmin, 70px) var(--energy-color);
+			border: clamp(3px, 0.7vmin, 5px) solid var(--neon-cyan);
+			box-shadow: 0 0 clamp(26px, 9vmin, 70px) var(--neon-cyan);
 			animation: pulse 3s ease-in-out infinite;
 			will-change: transform, opacity;
 		}
 
-		/* 按钮悬停时加速脉动（替代原来的内联样式修改） */
+		/* 按钮悬停时加速脉动 */
 		.portal.hyper {
 			animation-duration: 1s;
 		}
@@ -96,13 +176,13 @@
 			}
 		}
 
-		/* ---------- 能量流光线 ---------- */
+		/* ── 能量流光线 ── */
 		.energy-line {
 			position: absolute;
 			left: 0;
 			background: linear-gradient(to right,
 					transparent 20%,
-					var(--energy-color) 50%,
+					var(--neon-cyan) 50%,
 					transparent 80%);
 			height: 3px;
 			pointer-events: none;
@@ -120,7 +200,7 @@
 			}
 		}
 
-		/* ---------- 404 文字（叠在传送门中心） ---------- */
+		/* ── 404 文字（叠在传送门中心） ── */
 		.error-code {
 			position: absolute;
 			inset: 0;
@@ -131,8 +211,8 @@
 			gap: 0.15em;
 			padding: 10%;
 			text-align: center;
-			color: var(--energy-color);
-			text-shadow: 0 0 30px var(--energy-color);
+			color: var(--neon-cyan);
+			text-shadow: 0 0 30px var(--shadow-glow);
 			line-height: 1.1;
 			z-index: 2;
 			pointer-events: none;
@@ -150,7 +230,7 @@
 			opacity: 0.92;
 		}
 
-		/* ---------- 返回按钮 ---------- */
+		/* ── 返回按钮（站点按钮风格） ── */
 		.jump-btn {
 			position: relative;
 			z-index: 3;
@@ -159,38 +239,44 @@
 			align-items: center;
 			justify-content: center;
 			padding: clamp(10px, 2vmin, 15px) clamp(24px, 6vmin, 40px);
-			background: rgba(0, 243, 255, 0.2);
-			border: 2px solid var(--energy-color);
-			border-radius: 30px;
-			color: var(--energy-color);
+			background: transparent;
+			border: 1px solid var(--neon-cyan);
+			color: var(--neon-cyan);
+			font-family: inherit;
+			font-weight: 600;
 			font-size: clamp(0.95rem, 2.4vmin, 1.2rem);
 			line-height: 1;
 			white-space: nowrap;
 			text-decoration: none;
 			cursor: pointer;
 			user-select: none;
-			backdrop-filter: blur(5px);
-			-webkit-backdrop-filter: blur(5px);
 			transition: background 0.3s, color 0.3s, box-shadow 0.3s, transform 0.3s;
 		}
 
-		.jump-btn:hover,
 		.jump-btn:focus-visible {
-			background: var(--energy-color);
-			color: #000;
-			box-shadow: 0 0 30px var(--energy-color);
-			transform: scale(1.1);
-			outline: none;
+			background: var(--neon-cyan);
+			color: var(--btn-hover-text);
+			box-shadow: 0 0 20px var(--shadow-glow);
 		}
 
 		.jump-btn:active {
 			transform: scale(1.02);
 		}
 
-		/* ---------- 鼠标粒子 ---------- */
+		/* 仅在有精确指针（鼠标）的设备上启用悬停增强 */
+		@media (hover: hover) {
+			.jump-btn:hover {
+				background: var(--neon-cyan);
+				color: var(--btn-hover-text);
+				box-shadow: 0 0 20px var(--shadow-glow);
+				transform: scale(1.05);
+			}
+		}
+
+		/* ── 鼠标粒子 ── */
 		.particle {
 			position: absolute;
-			background: var(--energy-color);
+			background: var(--neon-cyan);
 			border-radius: 50%;
 			pointer-events: none;
 			opacity: 1;
@@ -203,21 +289,52 @@
 			transform: scale(0.5);
 		}
 
-		/* ---------- 极矮屏（横屏手机）微调 ---------- */
+		/* ── 极矮屏（横屏手机）微调 ── */
 		@media (max-height: 480px) and (orientation: landscape) {
 			.energy-field {
 				flex-direction: row;
 				gap: clamp(16px, 6vw, 60px);
+				padding-top: calc(64px + 8px + env(safe-area-inset-top));
 			}
 
 			.stage {
 				width: min(240px, 60vh);
 			}
 		}
+
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after {
+				animation-duration: 0.01ms !important;
+				animation-iteration-count: 1 !important;
+				transition-duration: 0.01ms !important;
+			}
+		}
+
+		@media print {
+			.navbar { display: none !important; }
+			html { scrollbar-width: auto; }
+			body { background: #fff !important; color: #000 !important; overflow: visible; }
+			.portal, .energy-line, .particle { display: none !important; }
+			.error-code { color: #000 !important; text-shadow: none !important; position: static; }
+			.jump-btn { border-color: #000 !important; color: #000 !important; box-shadow: none !important; }
+		}
 	</style>
 </head>
 
 <body>
+	<nav class="navbar">
+		<div class="container">
+			<a href="https://21306.top/" class="nav-logo">21306<span>.top</span></a>
+			<div class="nav-right">
+				<button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">
+					<svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+					<svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+					<span>主题</span>
+				</button>
+			</div>
+		</div>
+	</nav>
+
 	<div class="energy-field">
 		<div class="stage">
 			<div class="portal"></div>
@@ -232,6 +349,31 @@
 	</div>
 
 	<script>
+		// ── 主题控制（与站点一致） ──
+		const root = document.documentElement;
+
+		const getPreferredTheme = () => {
+			const savedTheme = localStorage.getItem('theme');
+			if (savedTheme) return savedTheme;
+			return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+		};
+
+		const setTheme = (theme) => {
+			root.setAttribute('data-theme', theme);
+			localStorage.setItem('theme', theme);
+		};
+
+		window.toggleTheme = () => {
+			const currentTheme = root.getAttribute('data-theme');
+			setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+		};
+
+		window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+			if (!localStorage.getItem('theme')) {
+				setTheme(e.matches ? 'dark' : 'light');
+			}
+		});
+
 		(function() {
 			'use strict';
 
